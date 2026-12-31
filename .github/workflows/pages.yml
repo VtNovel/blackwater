@@ -21,9 +21,9 @@ jobs:
         with:
           node-version: '24'
       - name: Refresh Vermont DEC records
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          if [ "$(TZ=America/New_York date +%H)" = 03 ]; then
+          if [ "${{ github.event_name }}" != schedule ] || [ "$(TZ=America/New_York date +%H)" = 03 ]; then
             node tools/refresh-pages.mjs
             if ! git diff --quiet -- data/registry.json; then
               git config user.name 'github-actions[bot]'
