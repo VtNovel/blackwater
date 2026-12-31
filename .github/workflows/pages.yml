@@ -1,0 +1,42 @@
+name: Publish registry
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 7,8 * * *'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: registry-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Refresh Vermont DEC records
+        if: github.event_name == 'schedule'
+        run: |
+          if [ "$(TZ=America/New_York date +%H)" = 03 ]; then
+            node tools/refresh-pages.mjs
+            if ! git diff --quiet -- data/registry.json; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git add data/registry.json
+              git commit -m 'Refresh Vermont DEC records'
+              git push
+            fi
+          fi
+      - name: Build dashboard
+        run: node tools/build-pages.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-site
+      - uses: actions/deploy-pages@v4
