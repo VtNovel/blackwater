@@ -1,0 +1,60 @@
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),sum=a=>a.reduce((s,r)=>s+r.g,0),unique=(a,k)=>[...new Set(a.map(r=>r[k]))],types=['Runoff + sewage (CSO)','Treated / partial','🗑️💩 Untreated sewage','Other','Runoff only'],colors=['#2476be','#08968b','#dc6437','#8293a7','#4089a4'],base='https://anrweb.vt.gov/DEC/WWInventory/',state=base+'SewageOverflows.aspx',fids={Barton:4,Brandon:63,Wilmington:97,Montpelier:9,Waterbury:94,'Newport City':80,Rutland:54,Vergennes:59,Middlebury:51}
+const link=r=>r.id&&!(r.fid||fids[r.facility])?state:r.id?base+'UpdateFacilityIncident.aspx?F='+ (r.fid||fids[r.facility])+'&FI='+r.id+'&option=view':base+'nFormSewageOverflow.aspx?S='+r.sub
+const icon=d=>'<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+const paths=['M6 3h12v18H4V3h2M8 8h6M8 12h6M8 16h4','M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0C19 10 14 6 12 2ZM9 15q0 3 3 3','M2 21V9l7 4V9l6 4 1-10h4l1 18ZM6 17h1m4 0h1m4 0h1','M2 7q2-3 5 0t5 0 5 0 5 0M2 12q2-3 5 0t5 0 5 0 5 0M2 17q2-3 5 0t5 0 5 0 5 0']
+$('download').insertAdjacentHTML('afterbegin',icon('M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6'))
+$('kind').innerHTML=['All types',...types].map(t=>'<option>'+t+'</option>').join('')
+const zone='America/New_York',dateLabel=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{timeZone:zone,month:'short',day:'numeric',year:'numeric'}),first='2026-12-01',last=new Date().toLocaleDateString('sv-SE',{timeZone:zone})
+$('sync').textContent='Daily refresh at 3:00 AM Eastern · '+(checked?'Last successful check '+new Date(checked).toLocaleString('en-US',{timeZone:zone,dateStyle:'medium',timeStyle:'short'})+' ET'+(Date.now()-Date.parse(checked)>26*3600000?' · Update overdue':''):'Showing the Dec 31, 2026 backup')
+let page=0,from=first,to=last,group='water',filter='',rows=[]
+const tabs=document.querySelectorAll('.tabs button'),nav=document.querySelectorAll('nav button')
+function popup(t,h){$('topic').textContent=t;$('details').innerHTML=h;$('modal').showModal()}
+function sources(){popup('Data sources and coverage','<a target=_blank href="'+state+'">Vermont DEC Wastewater Inventory</a><p>The daily check imports the Vermont DEC listing and retains prior records from December 1, 2026 onward. Records may be revised or delayed. Totals omit unknown volumes.</p><p>Each submission counts once by start date, including separate outfalls during one storm. Alerts use submission date and never add gallons. Review status does not establish a violation.</p><p>Water totals include estimates for named waters, including pending reports. The Brandon land release is included only in report counts and facility volumes. Select a report to see the treatment description.</p><p><a target=_blank href="https://www.epa.gov/npdes/combined-sewer-overflow-basics">EPA combined sewer guidance</a> explains how sewage mixes with runoff. The three comparison buttons show all three categories side by side before the type filter. Other filters still apply. No runoff-only reports does not mean zero runoff. 🗑️💩 marks explicit untreated sewage reports. Mixed volumes cannot be split using these records. Authorized wet-weather overflows are shown separately. Treated / partial includes incomplete treatment or disinfection.</p><b>Map locations</b><p>Addresses, plant locations and road searches may be near the release. Street View opens the nearest available panorama and may show a different stretch of road. Outfall locations are approximate.</p><p>Sources include DEC facility records, <a target=_blank href="https://maps.vcgi.vermont.gov/arcgis/rest/services/VCGI_VTIMV/VTIMV_FACILITIES_WM_v2/MapServer/0">Vermont address points</a>, the <a target=_blank href="https://www.epa.gov/sites/default/files/2021-05/documents/draftvt0100871permit.pdf#page=28">Rutland draft permit</a> and the <a target=_blank href="https://anrweb.vt.gov/PubDocs/DEC/WSMD/Wastewater/permits/3-1196/3-1196_factsheet.pdf#page=19">Brandon outfall factsheet</a>.</p>Additional sources outside these totals<p><a target=_blank href="'+base+'UnpermittedDischargesPublicReport.aspx">Unpermitted discharges</a><br><a target=_blank href="https://echo.epa.gov/effluent-charts">EPA permit monitoring</a></p>')}
+$('about').onclick=e=>{e.preventDefault();sources()}
+function clearAll(){filter='';$('q').value='';for(let k of ['kind','review','sort'])$(k).selectedIndex=0;from=first;to=last;draw()}
+nav.forEach((b,i)=>b.onclick=()=>{if(i===3)return sources();if((page===2)!==(i===2))clearAll();page=i;draw();window.scrollTo(0,0)})
+tabs.forEach((b,i)=>b.onclick=()=>{group=i?'facility':'water';filter='';draw()})
+$('chip').onclick=()=>{filter='';draw()}
+$('reset').onclick=clearAll
+for(let k of ['kind','review','q','sort'])$(k).oninput=draw
+$('dates').onclick=()=>{popup('Date range','<p>'+(page===2?'Alert submission':'Incident start')+' dates, inclusive</p><div class=controls><label>From <input type=date id=lo min="'+first+'" max="'+last+'" value="'+from+'"></label><label>To <input type=date id=hi min="'+first+'" max="'+last+'" value="'+to+'"></label><button class=primary id=apply>Apply</button></div><p id=error></p>');$('apply').onclick=()=>{let a=$('lo').value,b=$('hi').value;if(!a||!b||a>b||a<first||b>last){$('error').textContent='Select a valid range within the registry dates.';return}from=a;to=b;$('modal').close();draw()}}
+function draw(){
+const alerts=page===2,term=$('q').value.trim().toLowerCase(),sort=$('sort').selectedIndex,k=$('kind').selectedIndex,v=$('review').selectedIndex
+nav.forEach((b,i)=>b.classList.toggle('on',page===i));tabs.forEach((b,i)=>b.classList.toggle('on',i===+(group==='facility')))
+$('dates').innerHTML=icon('M3 5h18v16H3zM3 10h18M8 3v4m8-4v4')+dateLabel(from)+' – '+dateLabel(to)
+$('overview').hidden=page!==0;$('heading').textContent=['Discharge overview','Incident reports','Public alerts'][page]
+$('kind').hidden=$('review').hidden=alerts;for(let i of [2,3])$('sort').options[i].hidden=alerts
+$('chip').hidden=!filter;$('chip').textContent=filter+'  ✕';$('reset').hidden=!(term||k||v||filter||from!==first||to!==last||sort)
+rows=(alerts?notices.map(([facility,loc,day,time,id])=>({facility,loc,day,time,id})):data).filter(r=>r.day>=from&&r.day<=to&&(!filter||r[group]===filter)&&(!v||!!r.id===(v===1))&&[...Object.values(r),types[r.type]].join(' ').toLowerCase().includes(term)).sort((a,b)=>[b.day.localeCompare(a.day),a.day.localeCompare(b.day),b.g-a.g,a.g-b.g][sort])
+if(!alerts){
+  $('choices').innerHTML=[4,0,2].map(i=>{
+    const groupRows=rows.filter(r=>r.type===i)
+    const amount=groupRows.length?fmt(sum(groupRows))+' gal':'No reports'
+    const caption=['Authorized wet-weather overflow','','Reported as untreated sewage','','Stormwater without reported sewage'][i]
+    return '<button aria-pressed="'+(k===i+1)+'" style="--tone:'+colors[i]+'"><span>'+types[i]+'</span><strong>'+amount+'</strong><small>'+caption+'</small></button>'
+  }).join('')
+  document.querySelectorAll('#choices button').forEach((b,j)=>b.onclick=()=>{const n=[5,1,3][j];$('kind').selectedIndex=k===n?0:n;draw()})
+  $('allTypes').onclick=()=>{$('kind').selectedIndex=0;draw()}
+  if(k)rows=rows.filter(r=>r.type===k-1)
+}
+$('label').innerHTML=(alerts?'Operator alerts':'Incident reports')+' <small>('+rows.length+')</small>'
+let heads,body
+if(alerts){heads=['Submitted','Facility','Location and receiving waters','Alert ID'];body=rows.map(r=>'<tr><td>'+dateLabel(r.day)+', '+r.time+'</td><td>'+r.facility+'</td><td class=alert>'+r.loc+mapLinks(r)+'</td><td>'+r.id+'</td></tr>').join('')}
+else{
+let wet=rows.filter(r=>r.water!=='None reported'),pending=rows.filter(r=>!r.id).length
+$('cards').innerHTML=[['Incident reports',rows.length,(rows.length-pending)+' reviewed · '+pending+' pending'],['Estimated gallons',fmt(sum(wet)),'To named waters'],['Facilities',unique(rows,'facility').length,'With incident reports'],['Receiving waters',unique(wet,'water').length,'Distinct waterbodies']].map(([t,n,s],i)=>{let c=['#226bb5','#008477','#7355b5','#087ea3'][i];return '<article><div class=label><span class=icon style="color:'+c+';background:'+c+'15">'+icon(paths[i])+'</span>'+t+'</div><div class=big>'+n+'</div><small>'+s+'</small></article>'}).join('')
+let pool=group==='water'?wet:rows,rank=unique(pool,group).map(t=>[t,sum(pool.filter(r=>r[group]===t))]).sort((a,b)=>b[1]-a[1])
+$('bars').innerHTML=rank.map(([t,n])=>'<button class=rank><span>'+t+'</span><span class=track><i style="width:'+n/rank[0][1]*100+'%"></i></span><b>'+fmt(n)+'</b></button>').join('')||'<p>No matching volumes</p>'
+document.querySelectorAll('.rank').forEach((b,i)=>b.onclick=()=>{filter=filter?'':rank[i][0];draw()})
+let total=0,counts=types.map((_,i)=>rows.filter(r=>r.type===i).length),gradient=counts.map((n,i)=>{let a=total;total+=100*n/(rows.length||1);return colors[i]+' '+a+'% '+total+'%'}).join(',')
+$('mix').innerHTML='<div class=ring style="background:'+(rows.length?'conic-gradient('+gradient+')':'#edf2f6')+'"><div class=hole><div class=big style="margin:0">'+rows.length+'</div><small>Reports</small></div></div><div class=key>'+types.map((t,i)=>'<button><span class=dot style="background:'+colors[i]+'"></span>'+t+'<b>'+counts[i]+'</b></button>').join('')+'</div>'
+document.querySelectorAll('.key button').forEach((b,i)=>b.onclick=()=>{$('kind').selectedIndex=k===i+1?0:i+1;draw()})
+heads=['Start date','Facility & location','Receiving water','Discharge type','Est. gallons','DEC review','Record']
+body=rows.map((r,i)=>'<tr data-i='+i+'><td>'+dateLabel(r.day)+'</td><td><b>'+r.facility+'</b>'+mapLinks(r)+'</td><td>'+r.water+'</td><td><span class=pill style="background:'+colors[r.type]+'12"><span class=dot style="background:'+colors[r.type]+'"></span>'+types[r.type]+'</span></td><td><b>'+(r.g==null?'Unknown':fmt(r.g))+'</b></td><td>'+(r.id?'Reviewed':'<b style="color:#975807">Pending</b>')+'</td><td><button>View</button></td></tr>').join('')
+}
+$('results').innerHTML=(alerts?'<div style="padding:0 20px 16px" class=sub>Operator submissions may overlap or precede review. These alerts are excluded from incident totals.</div>':'')+(body?'<table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>':(k===5?'<div class=empty>No runoff-only reports in this registry. Ordinary runoff is outside the registry’s coverage.</div>':'<div class=empty>No matches. Try a wider date range or reset filters.</div>'))
+document.querySelectorAll('[data-i]').forEach(tr=>tr.onclick=e=>{if(e.target.closest('a'))return;let r=rows[tr.dataset.i];popup(r.facility+' · '+(r.g==null?'Unknown':fmt(r.g))+' gal','<b>'+types[r.type]+'</b><p>'+r.desc+(r.type===0?'. The estimate covers the entire mixture of runoff and sewage. The separate volumes are unknown.':'')+'</p><p>'+dateLabel(r.day)+(r.end!==r.day?' to '+(r.end?dateLabel(r.end):'end unreported'):'')+' · '+r.times+'</p><small>Location</small><p>'+r.loc+'</p>'+mapLinks(r)+'<small>Receiving water</small><p>'+r.water+'</p><small>DEC submission</small><p>'+r.sub+' · '+(r.id?'Reviewed #'+r.id:'Pending review')+'</p><a target=_blank href="'+link(r)+'">Open original DEC report</a>')})
+$('download').disabled=!rows.length
+}
+$('download').onclick=()=>{let a=page===2,dt=n=>n,csv=[a?['Submitted','Time','Facility','Location and water','Alert ID','Source']:['Start','End','Times','Facility','Location','Water','Discharge type','Description','Estimated gallons','Included in water total','Status','Submission','ID','Source'],...rows.map(r=>a?[dt(r.day),r.time,r.facility,r.loc,r.id,state]:[dt(r.day),dt(r.end),r.times,r.facility,r.loc,r.water,types[r.type],r.desc,r.g,r.water!=='None reported',r.id?'Reviewed':'Pending',r.sub,r.id,link(r)])].map(line=>line.map(x=>'"'+String(x??'').replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"').join(',')).join('\r\n');let el=document.createElement('a');el.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv'}));el.download='VT-'+(a?'alerts':'reports')+'-'+from+'-'+to+'.csv';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),3000)}
+draw()
