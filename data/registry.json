@@ -416,5 +416,12 @@
       "4304"
     ]
   ],
-  "checked": "2027-01-01T16:47:38.863Z"
+  "checked": "2027-01-01T21:37:46.724Z",
+  "dataUpdatedAt": null,
+  "sources": [
+    {
+      "name": "Vermont DEC Wastewater Inventory: public alerts and sewage overflow reports",
+      "url": "https://anrweb.vt.gov/DEC/WWInventory/SewageOverflows.aspx"
+    }
+  ]
 }
