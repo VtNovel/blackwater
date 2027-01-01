@@ -41,6 +41,7 @@ const response=(value,type='application/json')=>new Response(value,{headers:{'co
 export default {async fetch(req,env){
  const path=new URL(req.url).pathname
  if(path==='/')return response(html,'text/html')
+ if(path==='/admin.html')return response(admin,'text/html')
  if(path==='/app.js')return response(app,'text/javascript')
  if(!['/refresh','/status','/data.js'].includes(path))return new Response('Missing',{status:404})
  try{
@@ -60,3 +61,4 @@ export default {async fetch(req,env){
  return Response.json({error:e.message},{status:502})
  }
 }}
+
