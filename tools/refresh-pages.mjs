@@ -11,5 +11,9 @@ if(!fragment.startsWith('function date(')||!fragment.includes('function merge(')
 const merge=new Function(fragment+'\nreturn merge')()
 const next=merge(source,old)
 if(next.data.length<old.data.length||next.notices.length<old.notices.length)throw Error('Refusing to lose saved records')
+const changed=JSON.stringify([next.data,next.notices])!==JSON.stringify([old.data,old.notices])
+next.dataUpdatedAt=changed?next.checked:(old.dataUpdatedAt||null)
+next.sources=[{name:'Vermont DEC Wastewater Inventory: public alerts and sewage overflow reports',url:endpoint}]
 await writeFile('data/registry.json',JSON.stringify(next,null,2)+'\n')
 console.log(`Updated ${next.data.length} reports and ${next.notices.length} alerts`)
+

@@ -15,7 +15,14 @@ const paths=['M6 3h12v18H4V3h2M8 8h6M8 12h6M8 16h4','M12 2C10 6 5 10 5 15a7 7 0 
 $('download').insertAdjacentHTML('afterbegin',icon('M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6'))
 $('kind').innerHTML=['All types',...types].map(t=>'<option>'+t+'</option>').join('')
 const zone='America/New_York',dateLabel=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{timeZone:zone,month:'short',day:'numeric',year:'numeric'}),first='2026-12-01',last=new Date().toLocaleDateString('sv-SE',{timeZone:zone})
-$('sync').textContent='Data status · '+(checked?'Last successful check '+new Date(checked).toLocaleString('en-US',{timeZone:zone,dateStyle:'medium',timeStyle:'short'})+' ET'+(Date.now()-Date.parse(checked)>26*3600000?' · Update overdue':''):'Showing the Dec 31, 2026 backup')
+const dataTime=v=>v&&!Number.isNaN(Date.parse(v))?new Date(v).toLocaleString('en-US',{timeZone:zone,dateStyle:'medium',timeStyle:'short'})+' ET':'Not yet recorded'
+const meta=typeof registryMeta==='object'&&registryMeta?registryMeta:{},sync=$('sync')
+sync.textContent='Last successful data check: '+dataTime(checked)+' · Data last changed: '+dataTime(meta.dataUpdatedAt)+(checked&&Date.now()-Date.parse(checked)>26*3600000?' · Update overdue':'')
+const sourceLine=document.createElement('div');sourceLine.textContent='Source for last successful pull: '
+if(Array.isArray(meta.sources)&&meta.sources.some(s=>s.url===state)){const a=document.createElement('a');a.href=state;a.textContent='Vermont DEC Wastewater Inventory (public alerts and sewage overflow reports)';sourceLine.append(a)}else sourceLine.append('Not recorded for this backup')
+sync.append(sourceLine)
+const runLine=document.createElement('div');runLine.textContent='Latest GitHub workflow run: Checking…';sync.append(runLine)
+fetch('https://api.github.com/repos/VtNovel/blackwater/actions/workflows/pages.yml/runs?per_page=1',{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw Error('Run status unavailable');return r.json()}).then(body=>{const run=body.workflow_runs?.[0];runLine.textContent=run?'Latest GitHub workflow run (including deployments): '+dataTime(run.created_at)+' · '+(run.conclusion||run.status||'unknown'):'Latest GitHub workflow run: Not available'}).catch(()=>{runLine.textContent='Latest GitHub workflow run: Not available'})
 let page=0,from=first,to=last,group='water',filter='',rows=[]
 const tabs=document.querySelectorAll('.tabs button'),nav=document.querySelectorAll('nav button')
 function popup(t,h){$('topic').textContent=t;$('details').innerHTML=h;$('modal').showModal()}
@@ -68,4 +75,5 @@ $('download').disabled=!rows.length
 }
 $('download').onclick=()=>{let a=page===2,dt=n=>n,csv=[a?['Submitted','Time','Facility','Location and water','Alert ID','Source']:['Start','End','Times','Facility','Location','Water','Discharge type','Description','Estimated gallons','Volume basis','Severity level','Included in water total','Status','Submission','ID','Source'],...rows.map(r=>a?[dt(r.day),r.time,r.facility,r.loc,r.id,state]:[dt(r.day),dt(r.end),r.times,r.facility,r.loc,r.water,types[r.type],r.desc,r.g,volumeBasis(r),severity(r)??'Not rated',r.water!=='None reported',r.id?'Reviewed':'Pending',r.sub,r.id,link(r)])].map(line=>line.map(x=>'"'+String(x??'').replace(/^[=+@-]/,m=>"'"+m).replaceAll('"','""')+'"').join(',')).join('\r\n');let el=document.createElement('a');el.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv'}));el.download='VT-'+(a?'alerts':'reports')+'-'+from+'-'+to+'.csv';el.click();setTimeout(()=>URL.revokeObjectURL(el.href),3000)}
 draw()
+
 

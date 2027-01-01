@@ -54,10 +54,10 @@ export default {async fetch(req,env){
  db=merge(await res.text(),db)
  await env.BUCKET.put(key,JSON.stringify(db))
  }
- if(path==='/data.js')return response('const {data,notices,checked}='+JSON.stringify(db).replaceAll('<','‹').replaceAll('>','›')+';','text/javascript')
+ if(path==='/data.js')return response('const {data,notices,checked}='+JSON.stringify(db).replaceAll('<','‹').replaceAll('>','›')+';\nconst registryMeta='+JSON.stringify({dataUpdatedAt:db.dataUpdatedAt||null,sources:db.sources||[]}).replaceAll('<','‹').replaceAll('>','›')+';','text/javascript')
  return Response.json({checked:db.checked,reports:db.data.length,alerts:db.notices.length},{headers:{'cache-control':'no-store'}})
  }catch(e){
- if(path==='/data.js')return response('const {data,notices,checked}='+JSON.stringify(seed)+';','text/javascript')
+ if(path==='/data.js')return response('const {data,notices,checked}='+JSON.stringify(seed)+';\nconst registryMeta={dataUpdatedAt:null,sources:[]};','text/javascript')
  return Response.json({error:e.message},{status:502})
  }
 }}
