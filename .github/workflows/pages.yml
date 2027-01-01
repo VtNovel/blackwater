@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '0 7,8 * * *'
+    - cron: '15 * * * *'
 permissions:
   contents: write
   pages: write
@@ -21,17 +22,24 @@ jobs:
         with:
           node-version: '24'
       - name: Refresh Vermont DEC records
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule != '15 * * * *')
         run: |
           if [ "${{ github.event_name }}" != schedule ] || [ "$(TZ=America/New_York date +%H)" = 03 ]; then
             node tools/refresh-pages.mjs
-            if ! git diff --quiet -- data/registry.json; then
-              git config user.name 'github-actions[bot]'
-              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-              git add data/registry.json
-              git commit -m 'Refresh Vermont DEC records'
-              git push
-            fi
+          fi
+      - name: Check USGS water temperatures
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '15 * * * *')
+        continue-on-error: true
+        run: node tools/refresh-temperatures.mjs
+      - name: Save refreshed records
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          if ! git diff --quiet -- data/registry.json data/temperatures.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add data/registry.json data/temperatures.json
+            git commit -m 'Refresh environmental observations'
+            git push
           fi
       - name: Build dashboard
         run: node tools/build-pages.mjs
@@ -40,3 +48,4 @@ jobs:
         with:
           path: public-site
       - uses: actions/deploy-pages@v4
+

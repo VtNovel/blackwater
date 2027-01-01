@@ -9,6 +9,23 @@ function severity(r){
 }
 const severityText=r=>{const n=severity(r);return n?'💩'.repeat(n)+' '+n+'/5':'Not rated — insufficient information'}
 const volumeBasis=r=>r.type===0?'Total mixture (runoff + sewage)':'Reported discharge volume'
+function drawTemperatures(reports){
+ const panel=$('temperatureContent'),d=typeof temperatureData==='object'?temperatureData:{observations:[]},allStations=typeof temperatureStations!=='undefined'?temperatureStations:[]
+ const catalog=allStations.filter(s=>reports.some(r=>r.type!==4&&r.water===s.river&&(!s.facility||r.facility===s.facility)))
+ const waters=[...new Set(reports.filter(r=>r.type!==4&&r.water&&r.water!=='None reported'&&!/^(lake|pond|reservoir)\b/i.test(r.water)).map(r=>r.water))].sort()
+ const obs=Array.isArray(d.observations)?d.observations:[],valid=obs.filter(o=>waters.includes(o.river)&&catalog.some(s=>s.id===o.stationId&&s.river===o.river)&&typeof o.celsius==='number'&&Number.isFinite(o.celsius)&&!Number.isNaN(Date.parse(o.time))).sort((a,b)=>Date.parse(b.time)-Date.parse(a.time))
+ let html='<p class=sub>'+(d.status==='no-matched-stations'?'Last station evaluation: ':'Last successful USGS check: ')+dataTime(d.checkedAt)+(d.status==='no-matched-stations'?' · No configured station matched a reported river.':'')+' · <a href="https://api.waterdata.usgs.gov/" target=_blank rel=noopener>USGS Water Data API</a></p>'
+ if(!waters.length)html+='<p class=sub>No reported rivers in the current selection.</p>'
+ else html+='<div class=scroll><table><thead><tr><th>Reported waterway</th><th>Last logged water temperature</th><th>Monitoring station</th></tr></thead><tbody>'+waters.map(w=>{
+  const sites=catalog.filter(s=>s.river===w),entries=valid.filter(o=>o.river===w),last=entries[0]
+  if(!sites.length)return '<tr><td>'+escMap(w)+'</td><td>Unavailable</td><td>No verified USGS station configured</td></tr>'
+  if(!last)return '<tr><td>'+escMap(w)+'</td><td>No reading logged</td><td>'+sites.map(s=>'<a href="https://waterdata.usgs.gov/monitoring-location/'+encodeURIComponent(s.id.replace(/^USGS-/,''))+'/" target=_blank rel=noopener>'+escMap(s.name)+'</a>').join('<br>')+'</td></tr>'
+  const stale=Date.now()-Date.parse(last.time)>6*3600000
+  return '<tr><td>'+escMap(w)+'</td><td>'+escMap(String(last.celsius))+' °C / '+((last.celsius*9/5)+32).toFixed(1)+' °F<br><small>'+escMap(dataTime(last.time))+' · '+escMap(last.status)+(stale?' · older than 6 hours':'')+'</small></td><td><a href="https://waterdata.usgs.gov/monitoring-location/'+encodeURIComponent(last.stationId.replace(/^USGS-/,''))+'/" target=_blank rel=noopener>'+escMap(last.stationName)+'</a></td></tr>'
+ }).join('')+'</tbody></table></div>'
+ if(valid.length)html+='<details><summary>Recent temperature log ('+valid.length+' readings)</summary><div class=scroll><table><thead><tr><th>Waterway</th><th>Station</th><th>Observed</th><th>Water temperature</th><th>USGS status</th></tr></thead><tbody>'+valid.slice(0,50).map(o=>'<tr><td>'+escMap(o.river)+'</td><td>'+escMap(o.stationName)+'</td><td>'+escMap(dataTime(o.time))+'</td><td>'+escMap(String(o.celsius))+' °C</td><td>'+escMap(o.status)+'</td></tr>').join('')+'</tbody></table></div><p class=sub>Showing up to 50 readings for the current selection. <a href="https://github.com/VtNovel/blackwater/blob/main/data/temperatures.json">View the complete published log</a>.</p></details>'
+ panel.innerHTML=html
+}
 const link=r=>r.id&&!(r.fid||fids[r.facility])?state:r.id?base+'UpdateFacilityIncident.aspx?F='+ (r.fid||fids[r.facility])+'&FI='+escMap(r.id)+'&option=view':base+'nFormSewageOverflow.aspx?S='+r.sub
 const icon=d=>'<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
 const paths=['M6 3h12v18H4V3h2M8 8h6M8 12h6M8 16h4','M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0C19 10 14 6 12 2ZM9 15q0 3 3 3','M2 21V9l7 4V9l6 4 1-10h4l1 18ZM6 17h1m4 0h1m4 0h1','M2 7q2-3 5 0t5 0 5 0 5 0M2 12q2-3 5 0t5 0 5 0 5 0M2 17q2-3 5 0t5 0 5 0 5 0']
@@ -24,25 +41,38 @@ sync.append(sourceLine)
 const runLine=document.createElement('div');runLine.textContent='Latest GitHub workflow run: Checking…';sync.append(runLine)
 fetch('https://api.github.com/repos/VtNovel/blackwater/actions/workflows/pages.yml/runs?per_page=1',{headers:{Accept:'application/vnd.github+json'}}).then(r=>{if(!r.ok)throw Error('Run status unavailable');return r.json()}).then(body=>{const run=body.workflow_runs?.[0];runLine.textContent=run?'Latest GitHub workflow run (including deployments): '+dataTime(run.created_at)+' · '+(run.conclusion||run.status||'unknown'):'Latest GitHub workflow run: Not available'}).catch(()=>{runLine.textContent='Latest GitHub workflow run: Not available'})
 let page=0,from=first,to=last,group='water',filter='',rows=[]
+// Facility-name matches only; counties follow Vermont statutes, 24 V.S.A. chapter 1.
+// This does not establish the discharge's municipal location.
+const facilityAreas={Middlebury:['Middlebury','Addison'],Vergennes:['Vergennes','Addison'],Barton:['Barton','Orleans'],'Newport City':['Newport City','Orleans'],Brandon:['Brandon','Rutland'],Rutland:['Rutland','Rutland'],Montpelier:['Montpelier','Washington'],Waterbury:['Waterbury','Washington'],Wilmington:['Wilmington','Windham']}
+const areaFor=r=>Object.hasOwn(facilityAreas,r.facility)?facilityAreas[r.facility]:null
+const facilities=[...data.map(r=>r.facility),...notices.map(n=>n[0])]
+const areas=[...new Set(facilities)].map(facility=>areaFor({facility})),hasUnknown=areas.some(a=>!a)
+const setOptions=(el,items,all)=>{el.replaceChildren(new Option(all,''));for(const [value,label] of items)el.add(new Option(label,value))}
+const counties=[...new Set(areas.filter(Boolean).map(a=>a[1]))].sort()
+setOptions($('county'),[...counties.map(c=>[c,c+' County']),...(hasUnknown?[['unknown','Unassigned']]:[])],'All counties')
+function updateTowns(){const county=$('county').value,selected=$('town').value,filtered=areas.filter(a=>!county||(county==='unknown'?!a:a&&a[1]===county)),towns=[...new Set(filtered.filter(Boolean).map(a=>a[0]))].sort();setOptions($('town'),[...towns.map(t=>[t,t]),...(filtered.some(a=>!a)?[['unknown','Unassigned']]:[])],'All towns');if([...$('town').options].some(o=>o.value===selected))$('town').value=selected}
+updateTowns()
 const tabs=document.querySelectorAll('.tabs button'),nav=document.querySelectorAll('nav button')
 function popup(t,h){$('topic').textContent=t;$('details').innerHTML=h;$('modal').showModal()}
 function sources(){popup('Data sources and coverage','<a target=_blank href="'+state+'">Vermont DEC Wastewater Inventory</a><p>The hosted service is configured to check the Vermont DEC listing daily and retain prior records from December 1, 2026 onward. This local preview uses the bundled backup and does not refresh automatically. Records may be revised or delayed. Totals omit unknown volumes.</p><p>Each submission counts once by start date, including separate outfalls during one storm. Alerts use submission date and never add gallons. Review status does not establish a violation.</p><p>Water totals include estimates for named waters, including pending reports. The Brandon land release is included only in report counts and facility volumes. Select a report to see the treatment description.</p><p><a target=_blank href="https://www.epa.gov/npdes/combined-sewer-overflow-basics">EPA combined sewer guidance</a> explains how sewage mixes with runoff. The three comparison buttons show all three categories side by side before the type filter. Other filters still apply. No runoff-only reports does not mean zero runoff. 🗑️💩 marks explicit untreated sewage reports. Mixed volumes cannot be split using these records. Authorized wet-weather overflows are shown separately. Treated / partial includes incomplete treatment or disinfection.</p><b>Map locations</b><p>Addresses, plant locations and road searches may be near the release. Street View opens the nearest available panorama and may show a different stretch of road. Outfall locations are approximate.</p><p>Sources include DEC facility records, <a target=_blank href="https://maps.vcgi.vermont.gov/arcgis/rest/services/VCGI_VTIMV/VTIMV_FACILITIES_WM_v2/MapServer/0">Vermont address points</a>, the <a target=_blank href="https://www.epa.gov/sites/default/files/2021-05/documents/draftvt0100871permit.pdf#page=28">Rutland draft permit</a> and the <a target=_blank href="https://anrweb.vt.gov/PubDocs/DEC/WSMD/Wastewater/permits/3-1196/3-1196_factsheet.pdf#page=19">Brandon outfall factsheet</a>.</p>Additional sources outside these totals<p><a target=_blank href="'+base+'UnpermittedDischargesPublicReport.aspx">Unpermitted discharges</a><br><a target=_blank href="https://echo.epa.gov/effluent-charts">EPA permit monitoring</a></p>')}
 $('about').onclick=e=>{e.preventDefault();sources()}
-function clearAll(){filter='';$('q').value='';for(let k of ['kind','review','sort'])$(k).selectedIndex=0;from=first;to=last;draw()}
-nav.forEach((b,i)=>b.onclick=()=>{if(i===3)return sources();if((page===2)!==(i===2))clearAll();page=i;draw();window.scrollTo(0,0)})
+function clearAll(keepArea=false){filter='';$('q').value='';for(let k of ['kind','review','sort'])$(k).selectedIndex=0;if(!keepArea){$('county').value='';updateTowns();$('town').value=''}from=first;to=last;draw()}
+nav.forEach((b,i)=>b.onclick=()=>{if(i===3)return sources();if((page===2)!==(i===2))clearAll(true);page=i;draw();window.scrollTo(0,0)})
 tabs.forEach((b,i)=>b.onclick=()=>{group=i?'facility':'water';filter='';draw()})
 $('chip').onclick=()=>{filter='';draw()}
-$('reset').onclick=clearAll
+$('reset').onclick=()=>clearAll()
+$('county').onchange=()=>{updateTowns();draw()}
+$('town').onchange=draw
 for(let k of ['kind','review','q','sort'])$(k).oninput=draw
 $('dates').onclick=()=>{popup('Date range','<p>'+(page===2?'Alert submission':'Incident start')+' dates, inclusive</p><div class=controls><label>From <input type=date id=lo min="'+first+'" max="'+last+'" value="'+from+'"></label><label>To <input type=date id=hi min="'+first+'" max="'+last+'" value="'+to+'"></label><button class=primary id=apply>Apply</button></div><p id=error></p>');$('apply').onclick=()=>{let a=$('lo').value,b=$('hi').value;if(!a||!b||a>b||a<first||b>last){$('error').textContent='Select a valid range within the registry dates.';return}from=a;to=b;$('modal').close();draw()}}
 function draw(){
-const alerts=page===2,term=$('q').value.trim().toLowerCase(),sort=$('sort').selectedIndex,k=$('kind').selectedIndex,v=$('review').selectedIndex
+const alerts=page===2,term=$('q').value.trim().toLowerCase(),sort=$('sort').selectedIndex,k=$('kind').selectedIndex,v=$('review').selectedIndex,county=$('county').value,town=$('town').value
 nav.forEach((b,i)=>b.classList.toggle('on',page===i));tabs.forEach((b,i)=>b.classList.toggle('on',i===+(group==='facility')))
 $('dates').innerHTML=icon('M3 5h18v16H3zM3 10h18M8 3v4m8-4v4')+dateLabel(from)+' – '+dateLabel(to)
 $('overview').hidden=page!==0;$('heading').textContent=['Discharge overview','Incident reports','Public alerts'][page]
 $('kind').hidden=$('review').hidden=alerts;for(let i of [2,3])$('sort').options[i].hidden=alerts
-$('chip').hidden=!filter;$('chip').textContent=filter+'  ✕';$('reset').hidden=!(term||k||v||filter||from!==first||to!==last||sort)
-rows=(alerts?notices.map(([facility,loc,day,time,id])=>({facility,loc,day,time,id})):data).filter(r=>r.day>=from&&r.day<=to&&(!filter||r[group]===filter)&&(!v||!!r.id===(v===1))&&[...Object.values(r),types[r.type]].join(' ').toLowerCase().includes(term)).sort((a,b)=>[b.day.localeCompare(a.day),a.day.localeCompare(b.day),b.g-a.g,a.g-b.g][sort])
+$('chip').hidden=!filter;$('chip').textContent=filter+'  ✕';$('reset').hidden=!(term||k||v||filter||county||town||from!==first||to!==last||sort)
+rows=(alerts?notices.map(([facility,loc,day,time,id])=>({facility,loc,day,time,id})):data).filter(r=>{const area=areaFor(r);return r.day>=from&&r.day<=to&&(!county||(county==='unknown'?!area:area?.[1]===county))&&(!town||(town==='unknown'?!area:area?.[0]===town))&&(!filter||r[group]===filter)&&(!v||!!r.id===(v===1))&&[...Object.values(r),types[r.type]].join(' ').toLowerCase().includes(term)}).sort((a,b)=>[b.day.localeCompare(a.day),a.day.localeCompare(b.day),b.g-a.g,a.g-b.g][sort])
 if(!alerts){
   $('choices').innerHTML=[4,0,2].map(i=>{
     const groupRows=rows.filter(r=>r.type===i)
@@ -53,6 +83,7 @@ if(!alerts){
   document.querySelectorAll('#choices button').forEach((b,j)=>b.onclick=()=>{const n=[5,1,3][j];$('kind').selectedIndex=k===n?0:n;draw()})
   $('allTypes').onclick=()=>{$('kind').selectedIndex=0;draw()}
   if(k)rows=rows.filter(r=>r.type===k-1)
+  drawTemperatures(rows)
 }
 $('label').innerHTML=(alerts?'Operator alerts':'Incident reports')+' <small>('+rows.length+')</small>'
 let heads,body

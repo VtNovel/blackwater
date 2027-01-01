@@ -2,7 +2,7 @@ import http from 'node:http'
 import worker from '../dist/server/index.js'
 const env={BUCKET:{get:async()=>null}}
 http.createServer(async(req,res)=>{
- if(req.method!=='GET'||!['/','/admin.html','/app.js','/data.js','/status'].includes(req.url)){
+ if(req.method!=='GET'||!['/','/admin.html','/app.js','/data.js','/temperature-data.js','/status'].includes(req.url)){
    res.writeHead(404).end();return
  }
  try{
