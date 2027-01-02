@@ -1,6 +1,8 @@
 import http from 'node:http'
+import {readFile} from 'node:fs/promises'
 import worker from '../dist/server/index.js'
-const env={BUCKET:{get:async()=>null}}
+// Preview the saved registry, including the latest successful local refresh.
+const env={BUCKET:{get:async key=>key==='registry-v1.json'?{json:async()=>JSON.parse(await readFile(new URL('../data/registry.json',import.meta.url),'utf8'))}:null}}
 http.createServer(async(req,res)=>{
  if(req.method!=='GET'||!['/','/admin.html','/app.js','/data.js','/temperature-data.js','/status'].includes(new URL(req.url,'http://localhost').pathname)){
    res.writeHead(404).end();return
@@ -9,5 +11,5 @@ http.createServer(async(req,res)=>{
    const r=await worker.fetch(new Request('http://localhost'+req.url),env)
    res.writeHead(r.status,Object.fromEntries(r.headers)).end(await r.text())
  }catch{res.writeHead(500).end('Preview failed')}
-}).listen(0,'127.0.0.1',function(){const url='http://127.0.0.1:'+this.address().port+'/'; console.log('Local seed preview '+url); import('node:child_process').then(({spawn})=>spawn('cmd',['/c','start','',url],{detached:true,stdio:'ignore',windowsHide:true}).unref())})
+}).listen(0,'127.0.0.1',function(){const url='http://127.0.0.1:'+this.address().port+'/'; console.log('Local registry preview '+url); import('node:child_process').then(({spawn})=>spawn('cmd',['/c','start','',url],{detached:true,stdio:'ignore',windowsHide:true}).unref())})
 
