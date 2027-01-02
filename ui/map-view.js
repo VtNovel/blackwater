@@ -15,7 +15,7 @@ function openDischargeMap(){
   if(!sites.length){unmapped.push({r,i});return}
   for(const site of sites){const g=groups.get(site.point)||[];g.push({r,i,site});groups.set(site.point,g)}
  })
- popup('Vermont discharge map','<p class="sub">Showing the current incident filters. Markers indicate the best available mapped area, not necessarily the exact discharge point. Reports without coordinates appear below the map.</p><p id="mapSummary" class="sub"></p><div id="dischargeMap" role="region" aria-label="Interactive map of reported discharges"></div><p id="mapStatus" class="sub" aria-live="polite">Loading map…</p><div id="mappedReports"></div><div id="unmappedReports"></div>')
+ popup('Vermont discharge map','<p class="sub">Showing the current incident filters. Markers indicate the best available mapped area, not necessarily the exact discharge point. Reports without coordinates appear below the map. A marker shows the highest rated incident at that location; select it to see each report and its rating.</p><div class="mapSeverityLegend" aria-label="Map marker severity legend"><span>Map severity:</span> <span class="mapLegendShade mapShade1">💩 1</span> <span class="mapLegendShade mapShade2">💩 2</span> <span class="mapLegendShade mapShade3">💩 3</span> <span class="mapLegendShade mapShade4">💩 4</span> <span class="mapLegendShade mapShade5">💩 5</span> <span class="mapLegendShade mapShade0">💩 ? Not rated</span></div><p id="mapSummary" class="sub"></p><div id="dischargeMap" role="region" aria-label="Interactive map of reported discharges"></div><p id="mapStatus" class="sub" aria-live="polite">Loading map…</p><div id="mappedReports"></div><div id="unmappedReports"></div>')
  $('modal').classList.add('mapDialog')
  $('mapSummary').textContent=(reports.length-unmapped.length)+' of '+reports.length+' incidents have at least one mapped location; '+unmapped.length+' lack coordinates.'
  const openRecord=i=>{const button=document.querySelector('#results tr[data-i="'+i+'"] button');$('modal').close();if(button)button.click()}
@@ -34,9 +34,13 @@ function openDischargeMap(){
   const map=L.map('dischargeMap').setView([44.1,-72.7],7)
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a>'}).addTo(map)
   for(const [point,items] of groups){
-   const marker=L.circleMarker(point.split(',').map(Number),{radius:9,color:'#075b57',fillColor:'#20a195',fillOpacity:.85,weight:2}).addTo(map)
+   const ratings=items.map(({r})=>severity(r)).filter(n=>Number.isInteger(n)&&n>=1&&n<=5),rating=ratings.length?Math.max(...ratings):0
+   const markerLabel=(rating?'Highest rated severity '+rating+' out of 5':'Severity not rated')+', '+items.length+' incident'+(items.length===1?'':'s')+' at '+items[0].site.label
+   const icon=L.divIcon({className:'mapPoopIcon',html:'<span class="mapPoopMarker mapShade'+rating+'" aria-hidden="true">💩<b>'+(rating||'?')+'</b></span>',iconSize:[42,42],iconAnchor:[21,21],popupAnchor:[0,-21]})
+   const marker=L.marker(point.split(',').map(Number),{icon,title:markerLabel,alt:markerLabel,keyboard:true}).addTo(map)
    const content=document.createElement('div'),title=document.createElement('strong');title.textContent=items[0].site.label+' · '+items[0].site.kind+' (approximate)';content.append(title)
-   for(const {r,i} of items){const p=document.createElement('p'),button=document.createElement('button');p.textContent=r.facility+' · '+dateLabel(r.day)+' · '+(r.water||'Receiving water not reported');button.textContent='View incident';button.onclick=()=>openRecord(i);content.append(p,button)}
+   for(const [label,url] of items[0].site.sources||[]){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;const line=document.createElement('p');line.append(link);content.append(line)}
+   for(const {r,i} of items){const p=document.createElement('p'),heading=document.createElement('strong'),detail=document.createElement('div'),button=document.createElement('button');heading.textContent=(types[r.type]||'Reported discharge')+' · '+r.facility+' · '+(r.water&&r.water!=='None reported'?r.water:'Receiving water not reported')+' · '+severityText(r);detail.textContent=dateLabel(r.day)+' · '+(r.g==null?'Volume not reported':fmt(r.g)+' gallons'+(r.type===0?' total mixture':' reported'))+' · '+(r.loc||'Location not reported');p.append(heading,detail);button.textContent='View incident';button.onclick=()=>openRecord(i);content.append(p,button)}
    marker.bindPopup(content)
   }
   $('mapStatus').textContent=groups.size?'Select a marker to see the incidents at that location.':'No incident locations in the current selection have coordinates.'
