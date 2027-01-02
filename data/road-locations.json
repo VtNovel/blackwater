@@ -1,0 +1,57 @@
+{
+  "44.041561,-73.174481": {
+    "point": "44.041205,-73.174146",
+    "distanceMeters": 48,
+    "name": "Industrial Avenue"
+  },
+  "43.7904,-73.0880": {
+    "point": "43.791762,-73.088137",
+    "distanceMeters": 152,
+    "name": "Barlow Avenue"
+  },
+  "42.870718,-72.881764": {
+    "point": "42.871307,-72.881624",
+    "distanceMeters": 67,
+    "name": "West Main Street"
+  },
+  "44.345796,-72.769146": {
+    "point": "44.346236,-72.768710",
+    "distanceMeters": 60,
+    "name": "U.S. Route 2"
+  },
+  "44.954809,-72.204236": {
+    "point": "44.954901,-72.203987",
+    "distanceMeters": 22,
+    "name": "Bluff Road"
+  },
+  "43.60487,-72.988701": {
+    "point": "43.605110,-72.990075",
+    "distanceMeters": 114,
+    "name": "Belden Road"
+  },
+  "43.59557,-72.98704": {
+    "point": "43.595513,-72.986453",
+    "distanceMeters": 48,
+    "name": null
+  },
+  "43.60329,-72.98994": {
+    "point": "43.603203,-72.989453",
+    "distanceMeters": 40,
+    "name": null
+  },
+  "44.262669,-72.572491": {
+    "point": "44.262548,-72.572341",
+    "distanceMeters": 18,
+    "name": "Main Street"
+  },
+  "44.019332,-73.179322": {
+    "point": "44.018523,-73.180513",
+    "distanceMeters": 131,
+    "name": "Weybridge Street"
+  },
+  "43.7913,-73.0886": {
+    "point": "43.791805,-73.088404",
+    "distanceMeters": 58,
+    "name": "Barlow Avenue"
+  }
+}

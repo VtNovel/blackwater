@@ -2,7 +2,7 @@ import http from 'node:http'
 import worker from '../dist/server/index.js'
 const env={BUCKET:{get:async()=>null}}
 http.createServer(async(req,res)=>{
- if(req.method!=='GET'||!['/','/admin.html','/app.js','/data.js','/temperature-data.js','/status'].includes(req.url)){
+ if(req.method!=='GET'||!['/','/admin.html','/app.js','/data.js','/temperature-data.js','/status'].includes(new URL(req.url,'http://localhost').pathname)){
    res.writeHead(404).end();return
  }
  try{
@@ -10,5 +10,4 @@ http.createServer(async(req,res)=>{
    res.writeHead(r.status,Object.fromEntries(r.headers)).end(await r.text())
  }catch{res.writeHead(500).end('Preview failed')}
 }).listen(0,'127.0.0.1',function(){const url='http://127.0.0.1:'+this.address().port+'/'; console.log('Local seed preview '+url); import('node:child_process').then(({spawn})=>spawn('cmd',['/c','start','',url],{detached:true,stdio:'ignore',windowsHide:true}).unref())})
-
 

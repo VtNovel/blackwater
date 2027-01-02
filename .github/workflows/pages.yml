@@ -27,6 +27,10 @@ jobs:
           if [ "${{ github.event_name }}" != schedule ] || [ "$(TZ=America/New_York date +%H)" = 03 ]; then
             node tools/refresh-pages.mjs
           fi
+      - name: Look up roads for newly mapped locations
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule != '15 * * * *')
+        continue-on-error: true
+        run: node tools/refresh-roads.mjs
       - name: Check USGS water temperatures
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '15 * * * *')
         continue-on-error: true
@@ -34,10 +38,10 @@ jobs:
       - name: Save refreshed records
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          if ! git diff --quiet -- data/registry.json data/temperatures.json; then
+          if ! git diff --quiet -- data/registry.json data/temperatures.json data/road-locations.json; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add data/registry.json data/temperatures.json
+            git add data/registry.json data/temperatures.json data/road-locations.json
             git commit -m 'Refresh environmental observations'
             git push
           fi
@@ -48,4 +52,3 @@ jobs:
         with:
           path: public-site
       - uses: actions/deploy-pages@v4
-
