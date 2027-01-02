@@ -4,7 +4,13 @@ import worker from '../dist/server/index.js'
 // Preview the saved registry, including the latest successful local refresh.
 const env={BUCKET:{get:async key=>key==='registry-v1.json'?{json:async()=>JSON.parse(await readFile(new URL('../data/registry.json',import.meta.url),'utf8'))}:null}}
 http.createServer(async(req,res)=>{
- if(req.method!=='GET'||!['/','/admin.html','/app.js','/data.js','/temperature-data.js','/status'].includes(new URL(req.url,'http://localhost').pathname)){
+ const path=new URL(req.url,'http://localhost').pathname
+ if(req.method==='GET'&&(path==='/robots.txt'||path==='/sitemap.xml'||/^\/incidents\/(?:[A-Za-z0-9-]{1,80}\/)?$/.test(path))){
+  const file=path==='/robots.txt'?'robots.txt':path==='/sitemap.xml'?'sitemap.xml':path.slice(1)+'index.html'
+  try{const content=await readFile(new URL('../public-site/'+file,import.meta.url));const type=path==='/robots.txt'?'text/plain':path==='/sitemap.xml'?'application/xml':'text/html';res.writeHead(200,{'content-type':type+'; charset=utf-8'}).end(content)}catch{res.writeHead(404).end('Not found')}
+  return
+ }
+ if(req.method!=='GET'||!['/','/admin.html','/app.js','/data.js','/temperature-data.js','/status'].includes(path)){
    res.writeHead(404).end();return
  }
  try{

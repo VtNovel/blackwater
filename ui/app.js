@@ -29,6 +29,7 @@ function drawTemperatures(reports){
 const link=r=>r.id&&!(r.fid||fids[r.facility])?state:r.id?base+'UpdateFacilityIncident.aspx?F='+ (r.fid||fids[r.facility])+'&FI='+escMap(r.id)+'&option=view':base+'nFormSewageOverflow.aspx?S='+r.sub
 const icon=d=>'<svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
 const paths=['M6 3h12v18H4V3h2M8 8h6M8 12h6M8 16h4','M12 2C10 6 5 10 5 15a7 7 0 0 0 14 0C19 10 14 6 12 2ZM9 15q0 3 3 3','M2 21V9l7 4V9l6 4 1-10h4l1 18ZM6 17h1m4 0h1m4 0h1','M2 7q2-3 5 0t5 0 5 0 5 0M2 12q2-3 5 0t5 0 5 0 5 0M2 17q2-3 5 0t5 0 5 0 5 0']
+$('showMap').onclick=openDischargeMap
 $('download').insertAdjacentHTML('afterbegin',icon('M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6'))
 $('kind').innerHTML=['All types',...types].map(t=>'<option>'+t+'</option>').join('')
 const zone='America/New_York',dateLabel=d=>new Date(d+'T12:00Z').toLocaleDateString('en-US',{timeZone:zone,month:'short',day:'numeric',year:'numeric'}),first='2026-12-01',last=new Date().toLocaleDateString('sv-SE',{timeZone:zone})
@@ -53,7 +54,7 @@ setOptions($('county'),[...counties.map(c=>[c,c+' County']),...(hasUnknown?[['un
 function updateTowns(){const county=$('county').value,selected=$('town').value,filtered=areas.filter(a=>!county||(county==='unknown'?!a:a&&a[1]===county)),towns=[...new Set(filtered.filter(Boolean).map(a=>a[0]))].sort();setOptions($('town'),[...towns.map(t=>[t,t]),...(filtered.some(a=>!a)?[['unknown','Unassigned']]:[])],'All towns');if([...$('town').options].some(o=>o.value===selected))$('town').value=selected}
 updateTowns()
 const tabs=document.querySelectorAll('.tabs button'),nav=document.querySelectorAll('nav button')
-function popup(t,h){$('topic').textContent=t;$('details').innerHTML=h;$('modal').showModal()}
+function popup(t,h){$('modal').classList.remove('mapDialog');$('topic').textContent=t;$('details').innerHTML=h;$('modal').showModal()}
 function shareIncident(r){
  const volume=r.g==null?'Volume not reported':fmt(r.g)+' gallons'+(r.type===0?' (total runoff and sewage mixture)':' reported')
  const reference=link(r),status=r.id?'Reviewed DEC incident #'+r.id:'DEC submission '+r.sub+' (pending review)'
@@ -106,7 +107,7 @@ const alerts=page===2,term=$('q').value.trim().toLowerCase(),sort=$('sort').sele
 nav.forEach((b,i)=>b.classList.toggle('on',page===i));tabs.forEach((b,i)=>b.classList.toggle('on',i===+(group==='facility')))
 $('dates').innerHTML=icon('M3 5h18v16H3zM3 10h18M8 3v4m8-4v4')+dateLabel(from)+' – '+dateLabel(to)
 $('overview').hidden=page!==0;$('heading').textContent=['Discharge overview','Incident reports','Public alerts'][page]
-$('kind').hidden=$('review').hidden=alerts;for(let i of [2,3])$('sort').options[i].hidden=alerts
+$('showMap').hidden=alerts;$('kind').hidden=$('review').hidden=alerts;for(let i of [2,3])$('sort').options[i].hidden=alerts
 $('chip').hidden=!filter;$('chip').textContent=filter+'  ✕';$('reset').hidden=!(term||k||v||filter||county||town||from!==first||to!==last||sort)
 rows=(alerts?notices.map(([facility,loc,day,time,id])=>({facility,loc,day,time,id})):data).filter(r=>{const area=areaFor(r);return r.day>=from&&r.day<=to&&(!county||(county==='unknown'?!area:area?.[1]===county))&&(!town||(town==='unknown'?!area:area?.[0]===town))&&(!filter||r[group]===filter)&&(!v||!!r.id===(v===1))&&[...Object.values(r),types[r.type]].join(' ').toLowerCase().includes(term)}).sort((a,b)=>[b.day.localeCompare(a.day),a.day.localeCompare(b.day),b.g-a.g,a.g-b.g][sort])
 if(!alerts){

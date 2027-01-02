@@ -47,9 +47,15 @@ assert.equal(mismatched.facilityDirection,false)
 const permitCatalog=JSON.parse(readFileSync(new URL('../data/permit-documents.json',import.meta.url),'utf8'))
 const docsCode=readFileSync(new URL('../ui/documents.js',import.meta.url),'utf8')
 const docs=new Function('permitCatalog','fids','base','escMap','dataTime',docsCode+'\nreturn documentationLinks')(permitCatalog,{Barton:4,Brandon:63,Middlebury:51,Montpelier:9,'Newport City':80,Rutland:54,Vergennes:59,Waterbury:94,Wilmington:97},'https://anrweb.vt.gov/DEC/WWInventory/',s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\"','&quot;'),s=>s||'not recorded')
-for(const r of data){const html=docs(r);assert.ok(html.includes(encodeURIComponent(r.sub)));assert.ok(html.includes('EPA Vermont final permit listing'));assert.ok(html.includes('Reporting facility permit:'))}
+for(const r of data){const html=docs(r);assert.ok(html.includes(encodeURIComponent(r.sub)));assert.ok(html.includes('EPA Vermont final permit listing'));assert.ok(html.includes('Reporting facility permit ID'))}
 assert.match(docs({facility:'Unknown',fid:'99999',sub:'TEST-123'}),/has not yet been matched/)
 assert.doesNotMatch(docs({facility:'Middlebury',fid:'99999',sub:'TEST-123'}),/VT0100188/)
 assert.match(docs({facility:'Vergennes',fid:'59',sub:'TEST-123'}),/No final permit document was located/)
 assert.match(docs({facility:'Montpelier',fid:'9',sub:'TEST-123'}),/draft permit package/)
+permitCatalog.facilities['212']={name:'Montpelier Water Treatment Plant',npdes:['VT0000825']}
+const autoDocs=docs({facility:'Montpelier Water Treatment Plant',fid:'212',sub:'TEST-123'})
+assert.match(autoDocs,/VT0000825/)
+assert.doesNotMatch(autoDocs,/VT0100196/)
+assert.match(autoDocs,/ListPermitsForFacility.aspx\?F=212/)
+
 console.log('Passed seed totals, read routes, refresh guard, script syntax and map URL checks.')

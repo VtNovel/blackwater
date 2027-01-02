@@ -1,8 +1,166 @@
 {
   "source": "https://www.epa.gov/system/files/other-files/2025-07/permit-listing-vt.json",
   "indexUrl": "https://www.epa.gov/npdes-permits/vermont-final-individual-npdes-permits",
-  "checkedAt": "2027-01-02T17:20:19.486Z",
+  "checkedAt": "2027-01-02T19:43:23.436Z",
+  "facilities": {
+    "4": {
+      "name": "Barton",
+      "npdes": [
+        "VT0100641"
+      ],
+      "source": "https://anrweb.vt.gov/DEC/WWInventory/ListNPDES.aspx"
+    },
+    "9": {
+      "name": "Montpelier",
+      "npdes": [
+        "VT0100196"
+      ],
+      "source": "https://anrweb.vt.gov/DEC/WWInventory/ListNPDES.aspx"
+    },
+    "51": {
+      "name": "Middlebury",
+      "npdes": [
+        "VT0100188"
+      ],
+      "source": "https://anrweb.vt.gov/DEC/WWInventory/ListNPDES.aspx"
+    },
+    "54": {
+      "name": "Rutland",
+      "npdes": [
+        "VT0100871"
+      ],
+      "source": "https://anrweb.vt.gov/DEC/WWInventory/ListNPDES.aspx"
+    },
+    "59": {
+      "name": "Vergennes",
+      "npdes": [
+        "VT0100404"
+      ],
+      "source": "https://anrweb.vt.gov/DEC/WWInventory/ListNPDES.aspx"
+    },
+    "63": {
+      "name": "Brandon",
+      "npdes": [
+        "VT0100056"
+      ],
+      "source": "https://anrweb.vt.gov/DEC/WWInventory/ListNPDES.aspx"
+    },
+    "80": {
+      "name": "Newport City",
+      "npdes": [
+        "VT0100200"
+      ],
+      "source": "https://anrweb.vt.gov/DEC/WWInventory/ListNPDES.aspx"
+    },
+    "94": {
+      "name": "Waterbury",
+      "npdes": [
+        "VT0100463"
+      ],
+      "source": "https://anrweb.vt.gov/DEC/WWInventory/ListNPDES.aspx"
+    },
+    "97": {
+      "name": "Wilmington",
+      "npdes": [
+        "VT0100706"
+      ],
+      "source": "https://anrweb.vt.gov/DEC/WWInventory/ListNPDES.aspx"
+    }
+  },
   "documents": {
+    "VT0000680": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000680final-2016.pdf",
+        "label": "Tri-Town Water District #1 (pdf)",
+        "issued": "05/09/2016"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000680permit-2015.pdf",
+        "label": "Tri-Town Water District # 1 (pdf)",
+        "issued": "03/18/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000680permit-2010.pdf",
+        "label": "Tri-Town Water District # 1 (pdf)",
+        "issued": "10/05/2010"
+      }
+    ],
+    "VT0001201": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001201permit-2015.pdf",
+        "label": "Alburgh Fire District #1 WTF (pdf)",
+        "issued": "06/01/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001201permit-2009.pdf",
+        "label": "Alburgh Fire District #1 WTF (pdf)",
+        "issued": "06/02/2009"
+      }
+    ],
+    "VT0100005": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100005permit-2017.pdf",
+        "label": "Alburgh Wastewater Treatment Facility (pdf)",
+        "issued": "09/18/2017"
+      }
+    ],
+    "VT0022934": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0022934permit-2014.pdf",
+        "label": "Arlington School District (pdf)",
+        "issued": "05/02/2014"
+      }
+    ],
+    "VT0001180": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001180permit-2009.pdf",
+        "label": "H & H Properties, Inc. (pdf)",
+        "issued": "05/11/2009"
+      }
+    ],
+    "VT0120013": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0120013permit-2019.pdf",
+        "label": "Barnet Hydroelectric Project (pdf)",
+        "issued": "12/03/2019"
+      }
+    ],
+    "VT0100889": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100889amendedpermit-2021.pdf",
+        "label": "Barre City WWTF (Administrative Correction 2) (pdf)",
+        "issued": "01/08/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100889permitminorcorrection-2020.pdf",
+        "label": "Barre City WWTF (Administrative Correction) (pdf)",
+        "issued": "12/14/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100889permit-2020.pdf",
+        "label": "Barre City WWTF (pdf)",
+        "issued": "10/26/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100889permit-2006.pdf",
+        "label": "Barre, City of (pdf)",
+        "issued": "05/18/2006"
+      }
+    ],
+    "VT0020630": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020630permit-2010.pdf",
+        "label": "Rock of Ages Corporation (pdf)",
+        "issued": "12/27/2010"
+      }
+    ],
+    "VT0001392": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001392permit-2012.pdf",
+        "label": "Barton Village Electrical Department (pdf)",
+        "issued": "04/12/2012"
+      }
+    ],
     "VT0100641": [
       {
         "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100641permit-2019.pdf",
@@ -13,6 +171,137 @@
         "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100641permit-2007.pdf",
         "label": "Barton Wastewater Treatment Facility (pdf)",
         "issued": "06/28/2007"
+      }
+    ],
+    "VT0000051": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000051permit-2014.pdf",
+        "label": "Ethan Allen Operations, Inc. (pdf)",
+        "issued": "02/25/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000051permit-2011.pdf",
+        "label": "Ethan Allen Operations, Inc. (pdf)",
+        "issued": "05/20/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000051permit-2006.pdf",
+        "label": "Ethan Allen Operations, Inc. (pdf)",
+        "issued": "03/02/2006"
+      }
+    ],
+    "VT0100013": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100013permit-2016.pdf",
+        "label": "Bellow Falls, Village of (pdf)",
+        "issued": "09/26/2016"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/bellowsfallspermit-2003.pdf",
+        "label": "Bellow Falls, Village of (pdf)",
+        "issued": "02/06/2003"
+      }
+    ],
+    "VT0000795": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000795permit-2011.pdf",
+        "label": "TransCanada Hydro Northeast, Inc. (pdf)",
+        "issued": "04/04/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000795permit-2006.pdf",
+        "label": "TransCanada Hydro Northeast, Inc. (pdf)",
+        "issued": "04/05/2006"
+      }
+    ],
+    "VT0100021": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100021permit-2011.pdf",
+        "label": "Bennington WWTF, Town of (pdf)",
+        "issued": "11/29/2011"
+      }
+    ],
+    "VT0020958": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0020958permit-2006.pdf",
+        "label": "Bennington Fish Culture Station (pdf)",
+        "issued": "10/12/2006"
+      }
+    ],
+    "VT0000361": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000361permit-2007.pdf",
+        "label": "Energizer Battery Manufacturing, Inc. (pdf)",
+        "issued": "12/04/2007"
+      }
+    ],
+    "VT0001139": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001139permit-2011.pdf",
+        "label": "VT Dept. of Buildings and General Services (pdf)",
+        "issued": "03/23/2011"
+      }
+    ],
+    "VT0100498": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100498permit-2019.pdf",
+        "label": "Benson Wastewater Treatment Facility (pdf)",
+        "issued": "07/01/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100498permitcorrection-2019.pdf",
+        "label": "Benson Wastewater Treatment Facility (Correction) (pdf)",
+        "issued": "07/01/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100498permit-2006.pdf",
+        "label": "Benson Wastewater Treatment Facility (pdf)",
+        "issued": "11/10/2006"
+      }
+    ],
+    "VT0000825": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000825permit-2011.pdf",
+        "label": "Paine Turnpike (pdf)",
+        "issued": "10/06/2011"
+      }
+    ],
+    "VT0100048": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100048permit-2023.pdf",
+        "label": "Bethel WWTF (pdf)",
+        "issued": "02/16/2023"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100048permit-2014.pdf",
+        "label": "Bethel, Town of (pdf)",
+        "issued": "11/19/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100048permit-2007.pdf",
+        "label": "Bethel, Town of (pdf)",
+        "issued": "09/25/2007"
+      }
+    ],
+    "VT0020711": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020711permit-2009.pdf",
+        "label": "White River National Fish Hatchery (pdf)",
+        "issued": "04/06/2009"
+      }
+    ],
+    "VT0100803": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100803permit-2016.pdf",
+        "label": "Bradford, Town of (pdf)",
+        "issued": "03/04/2016"
+      }
+    ],
+    "VT0020842": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0020842permit-2007.pdf",
+        "label": "Otter Valley Union High School WWTF (pdf)",
+        "issued": "09/21/2007"
       }
     ],
     "VT0100056": [
@@ -27,6 +316,759 @@
         "issued": "09/06/2006"
       }
     ],
+    "VT0000311": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000311permit-2010.pdf",
+        "label": "Barrows & Fisher Oil Company, Inc. (pdf)",
+        "issued": "09/20/2010"
+      }
+    ],
+    "VT0001244": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001244permit-2010.pdf",
+        "label": "Cersosimo Lumber Company (pdf)",
+        "issued": "10/14/2010"
+      }
+    ],
+    "VT0020915": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020915permit-2016.pdf",
+        "label": "Brattleboro (Pleasant Valley Water Treatment Facility), Town of (pdf)",
+        "issued": "12/14/2016"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020915permitcorrection-2016.pdf",
+        "label": "Brattleboro (Pleasant Valley Water Treatment Facility), Town of (Correction of Footnote on PG 2) (pdf)",
+        "issued": "12/14/2016"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020915permit-2010.pdf",
+        "label": "Brattleboro (Pleasant Valley Water Filtration Facility), Town of (pdf)",
+        "issued": "09/20/2010"
+      }
+    ],
+    "VT0100064": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100064permit-2016.pdf",
+        "label": "Brattleboro, Town of (pdf)",
+        "issued": "09/28/2016"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/vt0100064permit-2004.pdf",
+        "label": "Brattleboro, Town of (pdf)",
+        "issued": "05/14/2004"
+      }
+    ],
+    "VT0000248": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000248permit-2012.pdf",
+        "label": "FiberMark North America, Inc (pdf)",
+        "issued": "02/10/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000248permit-2006.pdf",
+        "label": "FiberMark North America, Inc (pdf)",
+        "issued": "08/10/2006"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/fibermark-2003.pdf",
+        "label": "FiberMark North America, Inc. (pdf)",
+        "issued": "04/10/2003"
+      }
+    ],
+    "VT0100846": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100846permit-2016.pdf",
+        "label": "Bridgewater, Town of (pdf)",
+        "issued": "09/06/2016"
+      }
+    ],
+    "VT0001350": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001350permit-2009.pdf",
+        "label": "Bolton Valley WTF (pdf)",
+        "issued": "05/05/2009"
+      }
+    ],
+    "VT0120036": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0120036permit-2015.pdf",
+        "label": "Burlington (Moran Plant), City of (pdf)",
+        "issued": "02/17/2015"
+      }
+    ],
+    "VT0100153": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100153permit-2005.pdf",
+        "label": "Burlington (Main WWTF), City of (pdf)",
+        "issued": "04/28/2005"
+      }
+    ],
+    "VT0100226": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/vt0100226permit-2004.pdf",
+        "label": "Burlington (North WWTF), City of (pdf)",
+        "issued": "07/29/2004"
+      }
+    ],
+    "VT0100307": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/vt0100307permit-2004.pdf",
+        "label": "Burlington (Riverside WWTF), City of (pdf)",
+        "issued": "06/21/2004"
+      }
+    ],
+    "VT0020401": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0020401permit-2021.pdf",
+        "label": "Burlington Electric Department-Joseph C McNeil Generating Station (pdf)",
+        "issued": "03/18/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0020401permit-2007.pdf",
+        "label": "Burlington Electric Department (pdf)",
+        "issued": "09/20/2007"
+      }
+    ],
+    "VT0000337": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000337permit-2015.pdf",
+        "label": "G.S. Blodgett Company (pdf)",
+        "issued": "08/13/2015"
+      }
+    ],
+    "VT0000353": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000353permit-2011.pdf",
+        "label": "Global Companies, LLC (Vermont Global Petroleum Services) (pdf)",
+        "issued": "11/18/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000353permit1-2007.pdf",
+        "label": "Global Companies, LLC (Burlington Terminal) (pdf)",
+        "issued": "08/23/2007"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000353permit-2007.pdf",
+        "label": "Global Companies, LLC (Burlington Terminal) (pdf)",
+        "issued": "05/10/2007"
+      }
+    ],
+    "VT0101257": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0101257permit-2020.pdf",
+        "label": "Cabot Wastewater Treatment Facility (pdf)",
+        "issued": "10/26/2020"
+      }
+    ],
+    "VT0100625": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100625permit-2015.pdf",
+        "label": "Canaan WWTF, Town of (pdf)",
+        "issued": "05/15/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100625permit-2009.pdf",
+        "label": "Canaan WWTF, Town of (pdf)",
+        "issued": "01/02/2009"
+      }
+    ],
+    "VT0100897": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100897permit-2019.pdf",
+        "label": "Castleton Wastewater Treatment Facility (pdf)",
+        "issued": "07/01/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/vt0100897permit-2003.pdf",
+        "label": "Castleton Wastewater Treatment Facility (pdf)",
+        "issued": "11/03/2003"
+      }
+    ],
+    "VT0100862": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100862permit-2014.pdf",
+        "label": "Cavendish Wastewater Treatment Facility (pdf)",
+        "issued": "11/12/2014"
+      }
+    ],
+    "VT0000931": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000931permit-2015.pdf",
+        "label": "Vermont Quarries Corporation (pdf)",
+        "issued": "12/15/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000931permit-2010.pdf",
+        "label": "Vermont Quarries Corporation (pdf)",
+        "issued": "08/31/2010"
+      }
+    ],
+    "VT0100943": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100943permit-2016.pdf",
+        "label": "Chelsea Wastewater Treatment Facility (pdf)",
+        "issued": "07/27/2016"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100943permitcorrection-2019.pdf",
+        "label": "Chelsea Wastewater Treatment Facility (Correction) (pdf)",
+        "issued": "07/27/2016"
+      }
+    ],
+    "VT0100081": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100081permit-2015.pdf",
+        "label": "Chester, Town of (pdf)",
+        "issued": "08/27/2015"
+      }
+    ],
+    "VT0001007": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001007permit-2011.pdf",
+        "label": "Proctor, Town of (pdf)",
+        "issued": "10/06/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0001007permit-2006.pdf",
+        "label": "Proctor, Town of (pdf)",
+        "issued": "11/20/2006"
+      }
+    ],
+    "VT0001236": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001236permit-2018.pdf",
+        "label": "Carrara Quarry (pdf)",
+        "issued": "08/23/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001236permit-2010.pdf",
+        "label": "Carrara Quarry (pdf)",
+        "issued": "09/20/2010"
+      }
+    ],
+    "VT0120087": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0120087permit-2021.pdf",
+        "label": "Casella Construction, Inc. - Casella Clarendon Quarry (pdf)",
+        "issued": "11/17/2021"
+      }
+    ],
+    "VT0000841": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000841permit-2006.pdf",
+        "label": "Frank W. Whitcomb Construction Company (pdf)",
+        "issued": "11/20/2006"
+      }
+    ],
+    "VT0001333": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0001333permit-2021.pdf",
+        "label": "Western Lime Kiln Quarry (pdf)",
+        "issued": "10/18/2021"
+      }
+    ],
+    "VT0001309": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001309permit-2011.pdf",
+        "label": "Cornwall Town Garage, Town of (pdf)",
+        "issued": "10/06/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0001309permit-2007.pdf",
+        "label": "Cornwall Town Garage, Town of (pdf)",
+        "issued": "05/22/2007"
+      }
+    ],
+    "VT0100633": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100633permitamended-2018.pdf",
+        "label": "Danville, Town of (Amended) (pdf)",
+        "issued": "01/17/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100633permit-2016.pdf",
+        "label": "Danville, Town of (pdf)",
+        "issued": "09/28/2016"
+      }
+    ],
+    "VT0022977": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0022977permit-2010.pdf",
+        "label": "Frye Quarry (pdf)",
+        "issued": "12/27/2010"
+      }
+    ],
+    "VT0000957": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000957permit-2006.pdf",
+        "label": "Derby Center Village (pdf)",
+        "issued": "03/02/2006"
+      }
+    ],
+    "VT0100951": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100951permit-2021.pdf",
+        "label": "Ryegate Fire District No. 2 (pdf)",
+        "issued": "04/13/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100951permit-2015.pdf",
+        "label": "Ryegate Fire District No. 2 (pdf)",
+        "issued": "01/06/2015"
+      }
+    ],
+    "VT0020893": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0020893permit-2021.pdf",
+        "label": "Ryegate Associates - Ryegate Power Station (pdf)",
+        "issued": "07/01/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020893permitmod-2018.pdf",
+        "label": "Ryegate Associates - Ryegate Power Station (pdf)",
+        "issued": "03/29/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020893permit-2015.pdf",
+        "label": "Ryegate Associates (pdf)",
+        "issued": "04/30/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020893permit-2010.pdf",
+        "label": "Ryegate Associates (pdf)",
+        "issued": "03/24/2010"
+      }
+    ],
+    "VT0100102": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100102permit-2018.pdf",
+        "label": "Enosburg Falls Wastewater Treatment Facility (pdf)",
+        "issued": "06/28/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100102permit-2007.pdf",
+        "label": "Enosburg Falls Wastewater Treatment Facility (pdf)",
+        "issued": "12/04/2007"
+      }
+    ],
+    "VT0000400": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0000400amendedpermit-2022.pdf",
+        "label": "Global Foundries U. S. 2 LLC - Global Foundries WWTF (Amended Final Permit) (pdf)",
+        "issued": "02/24/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0000400permit-2021.pdf",
+        "label": "Global Foundries WWTF (Permit and Transfer from IBM to Global Foundries U. S. 2 LLC) (pdf)",
+        "issued": "06/04/2021"
+      }
+    ],
+    "VT0120037": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0120037permitamended-2017.pdf",
+        "label": "International Business Machines (Amended) (pdf)",
+        "issued": "07/01/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0120037permit-2015.pdf",
+        "label": "International Business Machines (pdf)",
+        "issued": "06/29/2015"
+      }
+    ],
+    "VT0100111": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100111permitmod-2022.pdf",
+        "label": "Essex Junction WWTF (Co-Permittees: City of Essex Junction, Town of Williston, & Town of Essex) (Modification and Name Change) (pdf)",
+        "issued": "08/24/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100111permit-2021.pdf",
+        "label": "Essex Junction WWTF (Co-Permittees: Village of Essex Junction, Town of Williston, & Town of Essex) (pdf)",
+        "issued": "07/21/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/vt0100111permit-2004.pdf",
+        "label": "Essex Junction WWTF (Co-Permittees: Village of Essex Junction, Town of Williston, & Town of Essex) (pdf)",
+        "issued": "03/16/2004"
+      }
+    ],
+    "VT0020141": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020141permit-2015.pdf",
+        "label": "Troy Minerals Inc. – South Wallingford Quarry (pdf)",
+        "issued": "07/01/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020141permit-2010.pdf",
+        "label": "Shelburne Limestone Corporation (pdf)",
+        "issued": "06/01/2010"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0020141permit-2007.pdf",
+        "label": "Shelburne Limestone Corp. (pdf)",
+        "issued": "04/24/2007"
+      }
+    ],
+    "VT0100129": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100129permit-2019.pdf",
+        "label": "Fair Haven Wastewater Treatment Facility (pdf)",
+        "issued": "07/01/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/vt0100129permit-2004.pdf",
+        "label": "Fair Haven Wastewater Treatment Facility (pdf)",
+        "issued": "08/08/2004"
+      }
+    ],
+    "VT0101087": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101087permit-2018.pdf",
+        "label": "Fairfax Wastewater Treatment Facility (pdf)",
+        "issued": "07/03/2018"
+      }
+    ],
+    "VT0001261": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001261permit-2011.pdf",
+        "label": "Britton Lumber Company (pdf)",
+        "issued": "08/03/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt00001261permit-2007.pdf",
+        "label": "Britton Lumber Company (pdf)",
+        "issued": "02/21/2007"
+      }
+    ],
+    "VT0120120": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0120120permit-2024.pdf",
+        "label": "Town of Fairlee - Lake Morey, Various Locations (pdf)",
+        "issued": "04/30/2024"
+      }
+    ],
+    "VT0001473": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001473permit-2014.pdf",
+        "label": "Powhatan Ferrisburgh, LLC (pdf)",
+        "issued": "11/13/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt00001473permit-2012.pdf",
+        "label": "Powhatan, LLC (pdf)",
+        "issued": "04/10/2012"
+      }
+    ],
+    "VT0020770": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020770permit-2018.pdf",
+        "label": "OMYA East and West Processing Facilities (pdf)",
+        "issued": "09/27/2018"
+      }
+    ],
+    "VT0020702": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020702permit-2018.pdf",
+        "label": "PBM Nutritionals Wastewater Treatment Facility (pdf)",
+        "issued": "06/29/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020702permitcorrection-2018.pdf",
+        "label": "PBM Nutritionals Wastewater Treatment Facility (Corrected Pages) (pdf)",
+        "issued": "06/29/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0020702permit-2007.pdf",
+        "label": "PBM Nutritionals, LLC (Georgia Dairy Industrial Park) (pdf)",
+        "issued": "03/23/2007"
+      }
+    ],
+    "VT0001325": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001325permit-2012.pdf",
+        "label": "Ampersand Gilman Hydro LP (pdf)",
+        "issued": "05/10/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001325permit-2009.pdf",
+        "label": "Ampersand Gilman Hydro LP (pdf)",
+        "issued": "04/29/2009"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0001325permit-2007.pdf",
+        "label": "Dalton Hydro, LLC (pdf)",
+        "issued": "12/06/2007"
+      }
+    ],
+    "VT0000116": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000116permit-2008.pdf",
+        "label": "Dalton Hydro, LLC (pdf)",
+        "issued": "02/20/2008"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/dirigopaper-2003.pdf",
+        "label": "Dirigo Paper (pdf)",
+        "issued": "04/22/2003"
+      }
+    ],
+    "VT0101061": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101061permit-2015.pdf",
+        "label": "Lunenburg Fire District #2 WWTF (pdf)",
+        "issued": "06/11/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0101061permit-2009.pdf",
+        "label": "Lunenburg Fire District #2 WWTF (pdf)",
+        "issued": "02/09/2009"
+      }
+    ],
+    "VT0000892": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000892permit-2010.pdf",
+        "label": "Cooper Bay Mobile Home Park (pdf)",
+        "issued": "08/31/2010"
+      }
+    ],
+    "VT0001490": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001490permit-2012.pdf",
+        "label": "Grand Isle Consolidated Water District (pdf)",
+        "issued": "06/19/2012"
+      }
+    ],
+    "VT0101222": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101222permit-2018.pdf",
+        "label": "Grand Isle Fire District No. 4 (pdf)",
+        "issued": "02/23/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0101222permit-2007.pdf",
+        "label": "Grand Isle Fire District #4 WTF (pdf)",
+        "issued": "12/04/2007"
+      }
+    ],
+    "VT0020931": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020931permit-2017.pdf",
+        "label": "Vermont Department of Fish and Wildlife, Ed Weed Fish Culture Station (pdf)",
+        "issued": "10/10/2017"
+      }
+    ],
+    "VT0100137": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100137permit-2018.pdf",
+        "label": "Hardwick Wastewater Treatment Facility (pdf)",
+        "issued": "06/28/2018"
+      }
+    ],
+    "VT0101028": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0101028permit-2023.pdf",
+        "label": "Hinesburg WWTF (pdf)",
+        "issued": "09/27/2023"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101028permit-2018.pdf",
+        "label": "Hinesburg Wastewater Treatment Facility (pdf)",
+        "issued": "01/26/2018"
+      }
+    ],
+    "VT0120049": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0120049permit-2019.pdf",
+        "label": "Irasburg Northeast Sand and Gravel (pdf)",
+        "issued": "02/04/2019"
+      }
+    ],
+    "VT0100072": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100072permitmod-10-10-2024.pdf",
+        "label": "Brighton WWTF (Modification) (pdf)",
+        "issued": "10/10/2024"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100072permit-2024.pdf",
+        "label": "Brighton WWTF (pdf)",
+        "issued": "01/24/2024"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100072permit-2024-correction.pdf",
+        "label": "Brighton WWTF (Correction) (pdf)",
+        "issued": "01/24/2024"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100072permit-2007.pdf",
+        "label": "Brighton, Town of (pdf)",
+        "issued": "03/23/2007"
+      }
+    ],
+    "VT0001121": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001121permit-2019.pdf",
+        "label": "Champlain Black Marble, LLC - Goodsell Quarry (pdf)",
+        "issued": "10/21/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001121permit-2014.pdf",
+        "label": "Champlain Black Marble, LLC - Goodsell Quarry (pdf)",
+        "issued": "01/01/2014"
+      }
+    ],
+    "VT0101044": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0101044permit-2023.pdf",
+        "label": "Whitingham - Jacksonville WWTF (pdf)",
+        "issued": "08/07/2023"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101044permit-2014.pdf",
+        "label": "Whitingham - Jacksonville WWTF (pdf)",
+        "issued": "04/08/2014"
+      }
+    ],
+    "VT0101150": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101150permit-2018.pdf",
+        "label": "Jeffersonville Wastewater Treatment Facility (pdf)",
+        "issued": "06/28/2018"
+      }
+    ],
+    "VT0100901": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100901permit-2018.pdf",
+        "label": "Johnson Wastewater Treatment Facility (pdf)",
+        "issued": "07/29/2018"
+      }
+    ],
+    "VT0101141": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0101141permit-2008.pdf",
+        "label": "Sherburne Fire District #1 (pdf)",
+        "issued": "01/24/2008"
+      }
+    ],
+    "VT0001368": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001368permit-2010.pdf",
+        "label": "David Chaves Excavating, Inc. (pdf)",
+        "issued": "07/01/2010"
+      }
+    ],
+    "VT0001023": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0001023transferofownership-2021.pdf",
+        "label": "Magris Talc USA, Inc., Argonaut Mine (Transfer of Ownership from Imerys Talc Vermont, Inc.) (pdf)",
+        "issued": "02/01/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001023permit-2018.pdf",
+        "label": "Imerys Talc Vermont, Inc., Argonaut Mine (pdf)",
+        "issued": "11/16/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001023permitcorrection-2018.pdf",
+        "label": "Imerys Talc Vermont, Inc., Argonaut Mine (Correction of Page 2) (pdf)",
+        "issued": "11/16/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001023permitcorrection2-2018.pdf",
+        "label": "Imerys Talc Vermont, Inc., Argonaut Mine (Second Correction) (Correction of Page 2) (pdf)",
+        "issued": "11/16/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001023permit-2013.pdf",
+        "label": "Imerys Talc Vermont, Inc., Argonaut Mine (pdf)",
+        "issued": "01/24/2013"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001023permit-2012.pdf",
+        "label": "Imerys Talc Vermont, Inc., Argonaut Mine (pdf)",
+        "issued": "02/22/2012"
+      }
+    ],
+    "VT0001163": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001163permit-2014.pdf",
+        "label": "Imerys Talc Vermont, Inc., Rainbow Mine (pdf)",
+        "issued": "04/01/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001163permit-2012.pdf",
+        "label": "Imerys Talc Vermont, Inc., Rainbow Mine (pdf)",
+        "issued": "01/12/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001163permit-2009.pdf",
+        "label": "Luzenac America, Inc. (pdf)",
+        "issued": "03/11/2009"
+      }
+    ],
+    "VT0100145": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100145permit-2015.pdf",
+        "label": "Ludlow, Village of (pdf)",
+        "issued": "01/21/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100145permit-2006.pdf",
+        "label": "Ludlow, Village of (pdf)",
+        "issued": "06/15/2006"
+      }
+    ],
+    "VT0101249": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0101249permit-2020.pdf",
+        "label": "Lyndonville Water Treatment Facility (pdf)",
+        "issued": "02/21/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101249permit-2014.pdf",
+        "label": "Lyndonville, Village of (pdf)",
+        "issued": "11/12/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0101249permit-2007.pdf",
+        "label": "Lyndonville, Village of (pdf)",
+        "issued": "09/20/2007"
+      }
+    ],
+    "VT0100595": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100595permit-2016.pdf",
+        "label": "Lyndon, Town of (pdf)",
+        "issued": "09/06/2016"
+      }
+    ],
+    "VT0100170": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100170permit-2018.pdf",
+        "label": "Manchester Wastewater Treatment Facility (pdf)",
+        "issued": "10/11/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100170permit-2011.pdf",
+        "label": "Manchester Wastewater Treatment Facility (pdf)",
+        "issued": "03/23/2011"
+      }
+    ],
+    "VT0100471": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100471permit-2021.pdf",
+        "label": "Marshfield Wastewater Treatment Facility (pdf)",
+        "issued": "02/11/2021"
+      }
+    ],
+    "VT0001503": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001503permitamended-2015.pdf",
+        "label": "Connor Homes, LLC (pdf)",
+        "issued": "03/30/2015"
+      }
+    ],
     "VT0100188": [
       {
         "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100188permit-2008.pdf",
@@ -37,6 +1079,54 @@
         "url": "https://www.epa.gov/system/files/documents/2025-09/middleburypermit-2002.pdf",
         "label": "Middlebury POTW (pdf)",
         "issued": "11/25/2002"
+      }
+    ],
+    "VT0001371": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001371permit-2008.pdf",
+        "label": "Monahan SFI, LLC (pdf)",
+        "issued": "10/23/2008"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0001371permit-2007.pdf",
+        "label": "Monahan SFI, LLC (pdf)",
+        "issued": "06/28/2007"
+      }
+    ],
+    "VT0000990": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000990permit-2012.pdf",
+        "label": "OMYA, Inc. (pdf)",
+        "issued": "01/18/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000990permit-2006.pdf",
+        "label": "OMYA, Inc. (pdf)",
+        "issued": "11/27/2006"
+      }
+    ],
+    "VT0120059": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0120059amendedpermit-2020.pdf",
+        "label": "Vermont Agency of Transportation - Middlebury Bridge Project, Main Street and Merchants Row (Amended) (pdf)",
+        "issued": "04/23/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0120059permitamended-2019.pdf",
+        "label": "Vermont Agency of Transportation - Middlebury Bridge Project, Main Street and Merchants Row (Amended) (pdf)",
+        "issued": "09/10/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0120059permit-2017.pdf",
+        "label": "Vermont Agency of Transportation - Middlebury Bridge Project, Main Street and Merchants Row (pdf)",
+        "issued": "11/02/2017"
+      }
+    ],
+    "VT0100684": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100684permit-2018.pdf",
+        "label": "Milton Wastewater Treatment Facility (pdf)",
+        "issued": "06/28/2018"
       }
     ],
     "VT0100196": [
@@ -56,11 +1146,426 @@
         "issued": "06/15/2006"
       }
     ],
+    "VT0001066": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001066permit-2019.pdf",
+        "label": "Montpelier - Montpelier Swimming Pool, City of (pdf)",
+        "issued": "11/05/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001066permit-2012.pdf",
+        "label": "Montpelier - Recreation Department, City of (pdf)",
+        "issued": "01/24/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0001066permit-2007.pdf",
+        "label": "Montpelier - Recreation Department, City of (pdf)",
+        "issued": "01/08/2007"
+      }
+    ],
+    "VT0100480": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100480permit-2018.pdf",
+        "label": "Morrisville Wastewater Treatment Facility (pdf)",
+        "issued": "07/29/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100480permit-2009.pdf",
+        "label": "Morrisville Wastewater Treatment Facility (pdf)",
+        "issued": "02/19/2009"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100480permit-2008.pdf",
+        "label": "Morrisville Wastewater Treatment Facility (pdf)",
+        "issued": "02/07/2008"
+      }
+    ],
+    "VT0001279": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001279permit-2011.pdf",
+        "label": "Pike Industries, Inc., Campground Road (pdf)",
+        "issued": "05/26/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0001279permit-2006.pdf",
+        "label": "Pike Industries, Inc., Campground Road (pdf)",
+        "issued": "11/06/2006"
+      }
+    ],
+    "VT0001171": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001171permit-2016.pdf",
+        "label": "Pike Industries, Inc., Perini Quarry (pdf)",
+        "issued": "04/06/2016"
+      }
+    ],
+    "VT0001198": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001198permit-2014.pdf",
+        "label": "Eagle River Mining, Inc. (pdf)",
+        "issued": "04/17/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001198permit-2009.pdf",
+        "label": "Eagle River Mining, Inc. (pdf)",
+        "issued": "05/05/2009"
+      }
+    ],
     "VT0100200": [
       {
         "url": "https://www.epa.gov/system/files/documents/2025-09/vt0100200permit-2004.pdf",
         "label": "Newport, City of (pdf)",
         "issued": "09/09/2004"
+      }
+    ],
+    "VT0022969": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0022969permit-2018.pdf",
+        "label": "Columbia Forest Products (pdf)",
+        "issued": "06/08/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0022969permit-2013.pdf",
+        "label": "Columbia Forest Products (pdf)",
+        "issued": "01/24/2013"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0022969permit-2008.pdf",
+        "label": "Columbia Forest Products (pdf)",
+        "issued": "05/06/2008"
+      }
+    ],
+    "VT0000451": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000451permit-2009.pdf",
+        "label": "Pittsford National Fish Hatchery/Dwight D. Eisenhower National Fish Hatchery (pdf)",
+        "issued": "04/09/2009"
+      }
+    ],
+    "VT0120015": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0120015permit-2019.pdf",
+        "label": "Ottauquechee Hydroelectric Project (pdf)",
+        "issued": "12/03/2019"
+      }
+    ],
+    "VT0101231": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0101231permit-2020.pdf",
+        "label": "North Hero Water Treatment Facility (pdf)",
+        "issued": "04/13/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101231permit-2014.pdf",
+        "label": "North Hero Water Treatment Facility (pdf)",
+        "issued": "12/23/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0101231permit-2012.pdf",
+        "label": "North Hero Water Treatment Facility (pdf)",
+        "issued": "03/16/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0101231permit-2009.pdf",
+        "label": "North Hero Water Treatment Facility (pdf)",
+        "issued": "12/18/2009"
+      }
+    ],
+    "VT0100234": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100234permit-2018.pdf",
+        "label": "North Troy Wastewater Treatment Facility (pdf)",
+        "issued": "06/28/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100234permit-2008.pdf",
+        "label": "North Troy Wastewater Treatment Facility (pdf)",
+        "issued": "11/19/2008"
+      }
+    ],
+    "VT0100242": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100242amendedpermit-2021.pdf",
+        "label": "Northfield Wastewater Treatment Facility (Administrative Correction 2) (pdf)",
+        "issued": "01/11/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100242permitminorcorrection-2020.pdf",
+        "label": "Northfield Wastewater Treatment Facility (Administrative Correction) (pdf)",
+        "issued": "12/14/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100242permit-2020.pdf",
+        "label": "Northfield Wastewater Treatment Facility (pdf)",
+        "issued": "11/03/2020"
+      }
+    ],
+    "VT0001252": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001252permit-2017.pdf",
+        "label": "Montshire Museum of Science (pdf)",
+        "issued": "08/30/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001252permitcorrection-2017.pdf",
+        "label": "Montshire Museum of Science (Correction of page 3) (pdf)",
+        "issued": "08/30/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001252permit-2011.pdf",
+        "label": "Montshire Museum of Science (pdf)",
+        "issued": "02/22/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0001252permit-2006.pdf",
+        "label": "Montshire Museum of Science (pdf)",
+        "issued": "03/02/2006"
+      }
+    ],
+    "VT0100251": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100251permit-2019.pdf",
+        "label": "Orleans Wastewater Treatment Facility (pdf)",
+        "issued": "05/15/2019"
+      }
+    ],
+    "VT0100676": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100676permit-2019.pdf",
+        "label": "Orwell Wastewater Treatment Facility (pdf)",
+        "issued": "07/01/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100676permitcorrection-2019.pdf",
+        "label": "Orwell Wastewater Treatment Facility (Correction) (pdf)",
+        "issued": "07/01/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100676permit-2007.pdf",
+        "label": "Orwell Wastewater Treatment Facility (pdf)",
+        "issued": "03/01/2007"
+      }
+    ],
+    "VT0120100": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0120100permit-amended-fs-2022.pdf",
+        "label": "Button Falls Solar Project (Amended Fact Sheet) (pdf)",
+        "issued": "10/06/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0120100permit-2022.pdf",
+        "label": "Button Falls Solar Project (pdf)",
+        "issued": "09/29/2022"
+      }
+    ],
+    "VT0101192": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101192permit-2019.pdf",
+        "label": "Pawlet Wastewater Treatment Facility (pdf)",
+        "issued": "07/01/2019"
+      }
+    ],
+    "VT0100692": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100692permit-2022.pdf",
+        "label": "Pittsford Wastewater Treatment Facility (pdf)",
+        "issued": "05/18/2022"
+      }
+    ],
+    "VT0100781": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100781amendedpermit-2021.pdf",
+        "label": "Plainfield Wastewater Treatment Facility (Administrative Correction 2) (pdf)",
+        "issued": "01/11/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100781permitminorcorrection-2020.pdf",
+        "label": "Plainfield Wastewater Treatment Facility (Administrative Correction) (pdf)",
+        "issued": "12/14/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100781permit-2020.pdf",
+        "label": "Plainfield Wastewater Treatment Facility (pdf)",
+        "issued": "11/09/2020"
+      }
+    ],
+    "VT0100269": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100269permit-2019.pdf",
+        "label": "Poultney Wastewater Treatment Facility (pdf)",
+        "issued": "07/01/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100269permitcorrection-2019.pdf",
+        "label": "Poultney Wastewater Treatment Facility (Correction) (pdf)",
+        "issued": "07/01/2019"
+      }
+    ],
+    "VT0001155": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001155permit-2009.pdf",
+        "label": "Omya, Inc. (pdf)",
+        "issued": "03/27/2009"
+      }
+    ],
+    "VT0101281": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101281permit-2018.pdf",
+        "label": "Pownal Wastewater Treatment Facility (pdf)",
+        "issued": "03/02/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0101281permit-2011.pdf",
+        "label": "Pownal Wastewater Treatment Facility (pdf)",
+        "issued": "09/29/2011"
+      }
+    ],
+    "VT0001465": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001465permit-2012.pdf",
+        "label": "Green Mountain Power Corporation (pdf)",
+        "issued": "12/14/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001465permit-2011.pdf",
+        "label": "OMYA, Inc. (pdf)",
+        "issued": "11/29/2011"
+      }
+    ],
+    "VT0100528": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100528permit-2022.pdf",
+        "label": "Proctor WWTF (pdf)",
+        "issued": "12/22/2022"
+      }
+    ],
+    "VT0000108": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0000108permit-2021.pdf",
+        "label": "Soundview Vermont Holdings, LLC (pdf)",
+        "issued": "12/27/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000108permit-2007.pdf",
+        "label": "Putney Paper Company (pdf)",
+        "issued": "12/06/2007"
+      }
+    ],
+    "VT0100277": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100277permit-2006.pdf",
+        "label": "Putney, Town of (pdf)",
+        "issued": "10/04/2006"
+      }
+    ],
+    "VT0100978": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100978permit-2019.pdf",
+        "label": "Hartford-Quechee Wastewater Treatment Facility (pdf)",
+        "issued": "11/26/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100978permit-2014.pdf",
+        "label": "Hartford-Quechee Wastewater Treatment Facility (pdf)",
+        "issued": "04/17/2014"
+      }
+    ],
+    "VT0100285": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100285permit-2006.pdf",
+        "label": "Randolph, Town of (pdf)",
+        "issued": "06/30/2006"
+      }
+    ],
+    "VT0001422": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001422permit-2017.pdf",
+        "label": "R. E. Tucker Inc. Ridge Road (pdf)",
+        "issued": "09/25/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001422permittransferofownership-2014.pdf",
+        "label": "R. E. Tucker Inc. Ridge Road (Transfer of Ownership from Ridge Road Quarry, LLC) (pdf)",
+        "issued": "11/12/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001422permit-2011.pdf",
+        "label": "Ridge Road Quarry LLC (pdf)",
+        "issued": "07/11/2011"
+      }
+    ],
+    "VT0000141": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0000141transferofownership-2021.pdf",
+        "label": "Magris Talc USA, Inc., Hammondsville Mine (Transfer of Ownership from Imerys Talc Vermont, Inc.) (pdf)",
+        "issued": "02/01/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000141permit-2018.pdf",
+        "label": "Imerys Talc Vermont, Inc., Hammondsville Mine (pdf)",
+        "issued": "09/17/2018"
+      }
+    ],
+    "VT0100731": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100731permit-2023.pdf",
+        "label": "Readsboro WWTF (pdf)",
+        "issued": "05/19/2023"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100731permit-2015.pdf",
+        "label": "Readsboro Wastewater Treatment Facility, Town of (pdf)",
+        "issued": "06/24/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100731permit-2007.pdf",
+        "label": "Readsboro Wastewater Treatment Facility, Town of (pdf)",
+        "issued": "04/04/2007"
+      }
+    ],
+    "VT0100790": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100790permit-2018.pdf",
+        "label": "Richford Wastewater Treatment Facility (pdf)",
+        "issued": "06/28/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100790permitcorrection-2018.pdf",
+        "label": "Richford Wastewater Treatment Facility (Correction) (pdf)",
+        "issued": "06/28/2018"
+      }
+    ],
+    "VT0100617": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100617permit-2020.pdf",
+        "label": "Richmond Wastewater Treatment Facility, Town of (pdf)",
+        "issued": "12/20/2020"
+      }
+    ],
+    "VT0120099": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0120099permit-2022.pdf",
+        "label": "DesRosiers Family Revocable Living Trust (pdf)",
+        "issued": "11/09/2022"
+      }
+    ],
+    "VT0100854": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100854permit-2014.pdf",
+        "label": "Royalton Wastewater Treatment Facility (pdf)",
+        "issued": "01/02/2014"
+      }
+    ],
+    "VT0000442": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000442permit-2014.pdf",
+        "label": "Isovolta, Inc. (pdf)",
+        "issued": "03/31/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000442permit-2009.pdf",
+        "label": "Isovolta, Inc. (pdf)",
+        "issued": "08/25/2009"
       }
     ],
     "VT0100871": [
@@ -75,7 +1580,449 @@
         "issued": "11/07/2002"
       }
     ],
-    "VT0100404": [],
+    "VT0120098": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0120098permit-2022.pdf",
+        "label": "VT Fish & Wildlife-Salisbury Fish Culture Station (pdf)",
+        "issued": "12/08/2022"
+      }
+    ],
+    "VT0100609": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100609permitamended-2018.pdf",
+        "label": "Saxtons River, Village of (Amended) (pdf)",
+        "issued": "09/01/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100609permit-2017.pdf",
+        "label": "Saxtons River, Village of (pdf)",
+        "issued": "12/13/2017"
+      }
+    ],
+    "VT0000817": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000817permit-2011.pdf",
+        "label": "TransCanada Hydro Northeast, Inc. (pdf)",
+        "issued": "04/04/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000817permit-2006.pdf",
+        "label": "TransCanada Hydro Northeast, Inc. (pdf)",
+        "issued": "04/05/2006"
+      }
+    ],
+    "VT0100331": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100331permit-2017.pdf",
+        "label": "Shelburne 1 - Crown Road Wastewater Treatment Facility (pdf)",
+        "issued": "09/28/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100331permitcorrection-2017.pdf",
+        "label": "Shelburne 1 - Crown Road Wastewater Treatment Facility (Correction) (pdf)",
+        "issued": "09/28/2017"
+      }
+    ],
+    "VT0100820": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100820permit-2017.pdf",
+        "label": "Shelburne 2 - Harbor Road Wastewater Treatment Facility (pdf)",
+        "issued": "12/18/2017"
+      }
+    ],
+    "VT0000469": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000469namechange-2018.pdf",
+        "label": "WestRock Converting Company Wastewater Treatment Facility (Name Change of Applicant to WestRock Converting, LLC) (pdf)",
+        "issued": "10/03/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000469permit-2018.pdf",
+        "label": "WestRock Converting Company Wastewater Treatment Facility (pdf)",
+        "issued": "07/20/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000469permitcorrection-2018.pdf",
+        "label": "WestRock Converting Company Wastewater Treatment Facility (Correction) (pdf)",
+        "issued": "07/20/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000469permit-2009.pdf",
+        "label": "Rock-Tenn Company (pdf)",
+        "issued": "01/02/2009"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/vt0000469permit-2003.pdf",
+        "label": "Rock-Tenn Company (pdf)",
+        "issued": "10/08/2003"
+      }
+    ],
+    "VT0100340": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100340permit-2018.pdf",
+        "label": "Sheldon Springs Wastewater Treatment Facility (pdf)",
+        "issued": "06/28/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100340permit-2007.pdf",
+        "label": "Sheldon Wastewater Treatment Facility (pdf)",
+        "issued": "04/11/2007"
+      }
+    ],
+    "VT0120108": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0120108permit-2023.pdf",
+        "label": "Shoreham WWTF (pdf)",
+        "issued": "08/25/2023"
+      }
+    ],
+    "VT0020729": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020729permit-2011.pdf",
+        "label": "Champlain Water District (pdf)",
+        "issued": "02/22/2011"
+      }
+    ],
+    "VT0100358": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100358permit-2017.pdf",
+        "label": "South Burlington &quot;Bartlett Bay&quot; Wastewater Treatment Facility, City of (pdf)",
+        "issued": "09/18/2017"
+      }
+    ],
+    "VT0100366": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100366permitamended-2023.pdf",
+        "label": "South Burlington - Airport Parkway WWTF (Co-Permittees: City of South Burlington & Town of Colchester) (Amended) (pdf)",
+        "issued": "06/23/2023"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100366permitmod-2022.pdf",
+        "label": "South Burlington - Airport Parkway WWTF (Co-Permittees: City of South Burlington & Town of Colchester) (Modification) (pdf)",
+        "issued": "08/26/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100366permit-2021.pdf",
+        "label": "South Burlington - Airport Parkway WWTF (Co-Permittees: City of South Burlington & Town of Colchester) (pdf)",
+        "issued": "07/21/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/sburlingtonpermit-2003.pdf",
+        "label": "South Burlington - Airport Parkway WWTF (Co-Permittees: City of South Burlington & Town of Colchester) (pdf)",
+        "issued": "01/29/2003"
+      }
+    ],
+    "VT0101273": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101273permit-2017.pdf",
+        "label": "South Hero Fire District No. 4 (pdf)",
+        "issued": "09/25/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0101273permit-2011.pdf",
+        "label": "South Hero Fire District No. 4 (pdf)",
+        "issued": "03/23/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0101273permit-2006.pdf",
+        "label": "South Hero Fire District #4 (pdf)",
+        "issued": "03/02/2006"
+      }
+    ],
+    "VT0000922": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000922permit-2017.pdf",
+        "label": "Springfield Municipal Swimming Pool (Riverside Park) (pdf)",
+        "issued": "11/20/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000922permit-2011.pdf",
+        "label": "Riverside Park (pdf)",
+        "issued": "05/25/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000922permit-2006.pdf",
+        "label": "Riverside Park (pdf)",
+        "issued": "09/06/2006"
+      }
+    ],
+    "VT0100374": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100374permit-2015.pdf",
+        "label": "Springfield, Town of (pdf)",
+        "issued": "10/27/2015"
+      }
+    ],
+    "VT0101265": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0101265permit-2010.pdf",
+        "label": "St. Albans Municipal Pool (pdf)",
+        "issued": "12/29/2010"
+      }
+    ],
+    "VT0100323": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100323permitamended-2019.pdf",
+        "label": "St. Albans Wastewater Treatment Facility (Amended) (pdf)",
+        "issued": "09/18/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100323permit-2017.pdf",
+        "label": "St. Albans Wastewater Treatment Facility (pdf)",
+        "issued": "09/28/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100323permit-2008.pdf",
+        "label": "St. Albans Wastewater Treatment Facility (pdf)",
+        "issued": "10/03/2008"
+      }
+    ],
+    "VT0022942": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0022942permit-2019.pdf",
+        "label": "St. Albans Water Treatment Facility (pdf)",
+        "issued": "03/14/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0022942permit-2007.pdf",
+        "label": "St. Albans Water Treatment Facility (pdf)",
+        "issued": "05/30/2007"
+      }
+    ],
+    "VT0001287": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001287permit-2011.pdf",
+        "label": "Coltect Industries (pdf)",
+        "issued": "07/06/2011"
+      }
+    ],
+    "VT0000019": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000019permit-2019.pdf",
+        "label": "Weidmann Technology, Inc. Process Wastewater Treatment Facility (pdf)",
+        "issued": "10/10/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000019permit-2012.pdf",
+        "label": "Weidmann Electrical Technology, Inc. (pdf)",
+        "issued": "05/10/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000019permit-2006.pdf",
+        "label": "EHV – Weidman Industries, Inc. (pdf)",
+        "issued": "09/13/2006"
+      }
+    ],
+    "VT0100579": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100579permit-2018.pdf",
+        "label": "St. Johnsbury Wastewater Treatment Facility, Town of (pdf)",
+        "issued": "03/12/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100579permit-2006.pdf",
+        "label": "St. Johnsbury Wastewater Treatment Facility, Town of (pdf)",
+        "issued": "10/20/2006"
+      }
+    ],
+    "VT0100455": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100455amendedpermit-2021.pdf",
+        "label": "Stowe Wastewater Treatment Facility (Administrative Correction 2) (pdf)",
+        "issued": "01/11/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100455permitminorcorrection-2020.pdf",
+        "label": "Stowe Wastewater Treatment Facility (Administrative Correction) (pdf)",
+        "issued": "12/14/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100455permit-2020.pdf",
+        "label": "Stowe Wastewater Treatment Facility (pdf)",
+        "issued": "11/16/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100455permit-2009.pdf",
+        "label": "Stowe Wastewater Treatment Facility (pdf)",
+        "issued": "02/27/2009"
+      }
+    ],
+    "VT0000906": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0000906permittransfer-2020.pdf",
+        "label": "Bourbeau Aggregate, LLC (Transfer of Ownership from Northeast Aggregate Corporation) (pdf)",
+        "issued": "01/27/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000906permit-2010.pdf",
+        "label": "Northeast Aggregate Corporation (pdf)",
+        "issued": "02/25/2010"
+      }
+    ],
+    "VT0101117": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101117permit-2017.pdf",
+        "label": "Northwest Correctional Facility (pdf)",
+        "issued": "09/18/2017"
+      }
+    ],
+    "VT0020877": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0020877permit-2019.pdf",
+        "label": "Swanton Water Treatment Facility (pdf)",
+        "issued": "03/14/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020877permit-2012.pdf",
+        "label": "Swanton Water Treatment Facility (pdf)",
+        "issued": "12/31/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020877permit-2011.pdf",
+        "label": "Swanton Water Treatment Facility (pdf)",
+        "issued": "06/06/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0020877permit-2006.pdf",
+        "label": "Swanton Water Treatment Facility (pdf)",
+        "issued": "05/16/2006"
+      }
+    ],
+    "VT0100501": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100501permit-2018.pdf",
+        "label": "Swanton Wastewater Treatment Facility (pdf)",
+        "issued": "06/28/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/swantonwwtf-2003.pdf",
+        "label": "Swanton Wastewater Treatment Facility (pdf)",
+        "issued": "08/28/2003"
+      }
+    ],
+    "VT0100765": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100765permit-2020.pdf",
+        "label": "Woodstock - Taftsville Wastewater Treatment Facility (pdf)",
+        "issued": "01/23/2020"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100765permit-2014.pdf",
+        "label": "Woodstock Taftsville Wastewater Treatment Facility (pdf)",
+        "issued": "03/01/2014"
+      }
+    ],
+    "VT0101168": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101168permit-2018.pdf",
+        "label": "Troy and Jay Wastewater Treatment Facility (pdf)",
+        "issued": "08/20/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0101168permit-2009.pdf",
+        "label": "Troy and Jay Wastewater Treatment Facility (pdf)",
+        "issued": "06/18/2009"
+      }
+    ],
+    "VT0001376": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001376permit-2015.pdf",
+        "label": "Greer Family, LLC (pdf)",
+        "issued": "02/04/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001376permit-2010.pdf",
+        "label": "Greer Family, LLC (pdf)",
+        "issued": "06/01/2010"
+      }
+    ],
+    "VT0001058": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001058permit-2012.pdf",
+        "label": "Goodrich Sensors and Integrated Systems (pdf)",
+        "issued": "04/01/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0001058permit-2007.pdf",
+        "label": "Goodrich Corporation Fuel & Utility Programs (pdf)",
+        "issued": "02/21/2007"
+      }
+    ],
+    "VT0020885": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020885permit-2012.pdf",
+        "label": "Vergennes-Panton Water District (pdf)",
+        "issued": "03/08/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0020885permit-2010.pdf",
+        "label": "Vergennes-Panton Water District (pdf)",
+        "issued": "12/02/2010"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0020885permit-2007.pdf",
+        "label": "Vergennes-Panton Water District (pdf)",
+        "issued": "12/04/2007"
+      }
+    ],
+    "VT0000868": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000868permit-2011.pdf",
+        "label": "TransCanada Hydro Northeast, Inc. (pdf)",
+        "issued": "04/04/2011"
+      }
+    ],
+    "VT0000264": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0000264permit-2022.pdf",
+        "label": "NorthStar Nuclear Decommissioning Company, LLC (pdf)",
+        "issued": "11/14/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0000264permitamended-2021.pdf",
+        "label": "NorthStar Nuclear Decommissioning Company, LLC (Amended) (pdf)",
+        "issued": "04/01/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000264transfer-2019.pdf",
+        "label": "NorthStar Nuclear Decommissioning Company, LLC (Transfer of Ownership from Entergy Nuclear VT Yankee, LLC) (pdf)",
+        "issued": "01/28/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000264permit-2017.pdf",
+        "label": "Entergy Nuclear Vermont Yankee, LLC (pdf)",
+        "issued": "05/18/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000264permit-2014.pdf",
+        "label": "Entergy Nuclear Vermont Yankee, LLC (pdf)",
+        "issued": "10/13/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000264permit-2006.pdf",
+        "label": "Entergy Nuclear Vermont Yankee, LLC (pdf)",
+        "issued": "03/30/2006"
+      }
+    ],
+    "VT0000507": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000507permit-2011.pdf",
+        "label": "Ames True Temper, Inc. (pdf)",
+        "issued": "01/26/2011"
+      }
+    ],
+    "VT0100552": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100552permit-2022.pdf",
+        "label": "Wallingford Fire District #1 Wastewater Treatment Facility (pdf)",
+        "issued": "05/18/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100552permit-2006.pdf",
+        "label": "Wallingford Fire District #1 (pdf)",
+        "issued": "05/12/2006"
+      }
+    ],
     "VT0100463": [
       {
         "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100463permit-2021.pdf",
@@ -83,11 +2030,275 @@
         "issued": "02/16/2021"
       }
     ],
+    "VT0000965": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000965permit-2006.pdf",
+        "label": "Waterbury, Village of (pdf)",
+        "issued": "03/02/2006"
+      }
+    ],
+    "VT0000973": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000973permit-2010.pdf",
+        "label": "Pike Industries, Inc., 2884 Duck Pond Road (pdf)",
+        "issued": "10/05/2010"
+      }
+    ],
+    "VT0001295": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001295permit-2010.pdf",
+        "label": "Mount Snow, Ltd. (pdf)",
+        "issued": "10/05/2010"
+      }
+    ],
+    "VT0100714": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100714permit-2022.pdf",
+        "label": "West Rutland WWTF (pdf)",
+        "issued": "11/23/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100714permit-2006.pdf",
+        "label": "West Rutland, Town of (pdf)",
+        "issued": "09/06/2006"
+      }
+    ],
+    "VT0000132": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000132permit-2015.pdf",
+        "label": "Imerys Talc Vermont, Inc., Route 44 (pdf)",
+        "issued": "12/15/2015"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000132permit-2012.pdf",
+        "label": "Imerys Talc Vermont, Inc., Route 44 (pdf)",
+        "issued": "01/12/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000132permit-2010.pdf",
+        "label": "Luzenac America, Inc. (pdf)",
+        "issued": "01/26/2010"
+      }
+    ],
+    "VT0001341": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0001341permitnamechg-2023.pdf",
+        "label": "Irving Oil Terminals Inc. (Name Change) (pdf)",
+        "issued": "05/01/2023"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001341permit-2019.pdf",
+        "label": "Highland Fuels Delivery, LLC - Irving Oil (pdf)",
+        "issued": "06/07/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001341permit-2014.pdf",
+        "label": "Irving Oil Corporation (pdf)",
+        "issued": "01/01/2014"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001341permit-2009.pdf",
+        "label": "Irving Oil Corporation (pdf)",
+        "issued": "03/26/2009"
+      }
+    ],
+    "VT0101010": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101010permit-2018.pdf",
+        "label": "White River Junction Wastewater Treatment Facility (pdf)",
+        "issued": "03/21/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0101010permit-2012.pdf",
+        "label": "White River Junction Wastewater Treatment Facility (pdf)",
+        "issued": "04/12/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0101010permit-2006.pdf",
+        "label": "White River Junction Wastewater Treatment Facility (pdf)",
+        "issued": "12/04/2006"
+      }
+    ],
+    "VT0000809": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000809permit-2011.pdf",
+        "label": "TransCanada Hydro Northeast, Inc. (pdf)",
+        "issued": "04/04/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000809permit-2006.pdf",
+        "label": "TransCanada Hydro Northeast, Inc. (pdf)",
+        "issued": "04/05/2006"
+      }
+    ],
+    "VT0000787": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0000787permit-2011.pdf",
+        "label": "TransCanada Hydro Northeast, Inc. (pdf)",
+        "issued": "04/04/2011"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000787permit-2006.pdf",
+        "label": "TransCanada Hydro Northeast, Inc. (pdf)",
+        "issued": "04/05/2006"
+      }
+    ],
+    "VT0001112": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001112permit-2013.pdf",
+        "label": "Pike Industries, Inc., McGlynn Road (pdf)",
+        "issued": "12/24/2013"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001112permit-2008.pdf",
+        "label": "Pike Industries, Inc., McGlynn Road (pdf)",
+        "issued": "03/28/2008"
+      }
+    ],
+    "VT0000850": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000850permit-2018.pdf",
+        "label": "UniFirst Groundwater Treatment System (pdf)",
+        "issued": "07/09/2018"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000850permit-2013.pdf",
+        "label": "Unifirst Corporation (pdf)",
+        "issued": "01/24/2013"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0000850permit-2007.pdf",
+        "label": "Unifirst Corporation (pdf)",
+        "issued": "12/06/2007"
+      }
+    ],
+    "VT0100722": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100722permit-2017.pdf",
+        "label": "Williamstown Wastewater Treatment Facility (pdf)",
+        "issued": "12/18/2017"
+      }
+    ],
+    "VT0022951": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0022951permit-2009.pdf",
+        "label": "S.D. Ireland Brothers Corp. and S.T. Griswold and Co., Inc. (pdf)",
+        "issued": "08/11/2009"
+      }
+    ],
+    "VT0101214": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0101214permit-2014.pdf",
+        "label": "Coldbrook Fire District, #1 (pdf)",
+        "issued": "06/27/2014"
+      }
+    ],
     "VT0100706": [
       {
         "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100706permit-2018.pdf",
         "label": "Wilmington Wastewater Treatment Facility (pdf)",
         "issued": "09/18/2018"
+      }
+    ],
+    "VT0001384": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001384nmc-2016.pdf",
+        "label": "Imery's Talc America, Inc. (formerly a.k.a. Former Hamm Mine – Name Change) (pdf)",
+        "issued": "11/09/2016"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001384permit-2012.pdf",
+        "label": "Imerys Talc Vermont, Inc., White Road (pdf)",
+        "issued": "01/12/2012"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001384permit-2010.pdf",
+        "label": "U.S Talc Company (pdf)",
+        "issued": "08/31/2010"
+      }
+    ],
+    "VT0031422": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0031422permit-2006.pdf",
+        "label": "MBBC Vermont LLC (pdf)",
+        "issued": "05/22/2006"
+      }
+    ],
+    "VT0100919": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100919permit-2016.pdf",
+        "label": "Windsor, Town of (pdf)",
+        "issued": "09/26/2016"
+      }
+    ],
+    "VT0100510": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100510permitmod-2022.pdf",
+        "label": "Winooski WWTF, City of (Modification) (pdf)",
+        "issued": "08/22/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100510permit-2021.pdf",
+        "label": "Winooski WWTF, City of (pdf)",
+        "issued": "07/21/2021"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/vt0100510permit-2004.pdf",
+        "label": "Winooski WWTF, City of (pdf)",
+        "issued": "09/09/2004"
+      }
+    ],
+    "VT0001147": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0001147permit-2013.pdf",
+        "label": "Bennington WTF, Town of (pdf)",
+        "issued": "03/18/2013"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001147permit2-2008.pdf",
+        "label": "Bennington WTF, Town of (pdf)",
+        "issued": "11/24/2008"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0001147permit-2008.pdf",
+        "label": "Bennington WTF, Town of (pdf)",
+        "issued": "05/29/2008"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0001147permit-2007.pdf",
+        "label": "Bennington WTF, Town of (pdf)",
+        "issued": "04/20/2007"
+      }
+    ],
+    "VT0100749": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100749permit-2016.pdf",
+        "label": "Woodstock, Town of (pdf)",
+        "issued": "09/09/2016"
+      }
+    ],
+    "VT0100757": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100757permitamended-2019.pdf",
+        "label": "Woodstock-Main Wastewater Treatment Facility (Amended) (pdf)",
+        "issued": "09/09/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100757permit-2015.pdf",
+        "label": "Woodstock-Main Wastewater Treatment Facility (pdf)",
+        "issued": "06/09/2015"
+      }
+    ],
+    "VT0000884": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000884permitamended-2019.pdf",
+        "label": "Worcester Fire District #1 (Amended) (pdf)",
+        "issued": "01/01/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0000884permit-2016.pdf",
+        "label": "Worcester Fire District #1 (pdf)",
+        "issued": "06/01/2016"
       }
     ]
   }

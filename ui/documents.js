@@ -13,18 +13,23 @@ const facilityPermits={
 function documentationLinks(r){
  const rawId=r.fid||fids[r.facility],id=/^\d+$/.test(String(rawId||''))?String(rawId):null
  const record=id&&Object.hasOwn(facilityPermits,id)?facilityPermits[id]:null
+ const auto=id&&typeof permitCatalog==='object'?permitCatalog.facilities?.[id]:null
+ const matched=Array.isArray(auto?.npdes)?auto.npdes.filter(n=>/^VT\d{7}$/.test(n)):[]
+ const permits=matched.length?matched:(record?[record.npdes]:[])
  const item=(label,url)=>'<li><a target="_blank" rel="noopener noreferrer" href="'+escMap(url)+'">'+escMap(label)+'</a></li>'
  let html='<section class="incidentDocs"><h3>Incident and facility documents</h3><ul>'
  if(r.sub)html+=item('Original Vermont DEC incident submission',base+'nFormSewageOverflow.aspx?S='+encodeURIComponent(r.sub))
  if(r.id&&id)html+=item('DEC reviewed incident record',base+'UpdateFacilityIncident.aspx?F='+id+'&FI='+encodeURIComponent(r.id)+'&option=view')
- if(id)html+=item('DEC reporting facility record',base+'updateFacility.aspx?F='+id+'&option=view')
+ if(id){html+=item('DEC reporting facility record',base+'updateFacility.aspx?F='+id+'&option=view');html+=item('DEC permits for this facility',base+'ListPermitsForFacility.aspx?F='+id)}
  html+='</ul>'
- if(record){
-  const docs=typeof permitCatalog==='object'&&Array.isArray(permitCatalog.documents?.[record.npdes])?permitCatalog.documents[record.npdes]:[]
-  html+='<p>Reporting facility permit: <b>'+escMap(record.npdes)+'</b>. These are facility records, not proof that this particular release was authorized.</p>'
-  if(docs.length){html+='<p>Final permit documents listed by EPA (newest issue date first):</p><ul>'+docs.map(d=>item(d.label+' — issued '+d.issued,d.url)).join('')+'</ul>'}
-  else html+='<p>No final permit document was located in the EPA listing for this facility; see the records and search links below.</p>'
-  if(record.extras.length)html+='<p>Related records:</p><ul>'+record.extras.map(([label,url])=>item(label,url)).join('')+'</ul>'
+ if(permits.length){
+  html+='<p>Reporting facility permit ID'+(permits.length===1?'':'s')+': <b>'+permits.map(escMap).join(', ')+'</b>. '+(matched.length?'Matched using Vermont DEC facility ID. ':'')+'These are facility records, not proof that this particular release was authorized.</p>'
+  for(const permit of permits){
+   const docs=typeof permitCatalog==='object'&&Array.isArray(permitCatalog.documents?.[permit])?permitCatalog.documents[permit]:[]
+   if(docs.length)html+='<p>EPA final documents for '+escMap(permit)+' (newest issue date first):</p><ul>'+docs.map(d=>item(d.label+' — issued '+d.issued,d.url)).join('')+'</ul>'
+   else html+='<p>No final permit document was located in the EPA listing for '+escMap(permit)+'; see the records and search links below.</p>'
+  }
+  if(record?.extras?.length)html+='<p>Related records:</p><ul>'+record.extras.map(([label,url])=>item(label,url)).join('')+'</ul>'
   html+='<p>EPA permit-list check: '+escMap(dataTime(permitCatalog.checkedAt))+'. Issue date alone does not establish the current permit status; later amendments, renewals or administrative continuation may apply.</p>'
  }else html+='<p>A facility-specific permit has not yet been matched. Use the official searches below; a match will not be guessed from a town name.</p>'
  html+='<ul>'+item('Search Vermont DEC wastewater permit records','https://anrweb.vt.gov/DEC/WWInventory/ListPermits.aspx')+item('EPA Vermont final permit listing','https://www.epa.gov/npdes-permits/vermont-final-individual-npdes-permits')+item('EPA ECHO facility search and reports','https://echo.epa.gov/facilities')+'</ul></section>'
