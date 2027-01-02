@@ -1,0 +1,94 @@
+{
+  "source": "https://www.epa.gov/system/files/other-files/2025-07/permit-listing-vt.json",
+  "indexUrl": "https://www.epa.gov/npdes-permits/vermont-final-individual-npdes-permits",
+  "checkedAt": "2027-01-02T17:20:19.486Z",
+  "documents": {
+    "VT0100641": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100641permit-2019.pdf",
+        "label": "Barton Wastewater Treatment Facility (pdf)",
+        "issued": "05/28/2019"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100641permit-2007.pdf",
+        "label": "Barton Wastewater Treatment Facility (pdf)",
+        "issued": "06/28/2007"
+      }
+    ],
+    "VT0100056": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100056permit-2022.pdf",
+        "label": "Brandon WWTF (pdf)",
+        "issued": "05/18/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100056permit-2006.pdf",
+        "label": "Brandon, Town of (pdf)",
+        "issued": "09/06/2006"
+      }
+    ],
+    "VT0100188": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100188permit-2008.pdf",
+        "label": "Middlebury, Town of (pdf)",
+        "issued": "11/25/2008"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/middleburypermit-2002.pdf",
+        "label": "Middlebury POTW (pdf)",
+        "issued": "11/25/2002"
+      }
+    ],
+    "VT0100196": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100196permit-2017.pdf",
+        "label": "Montpelier Wastewater Treatment Facility, City of (pdf)",
+        "issued": "09/28/2017"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-08/finalvt0100196permit-2008.pdf",
+        "label": "Montpelier Wastewater Treatment Facility, City of (pdf)",
+        "issued": "01/02/2008"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/finalvt0100196permit-2006.pdf",
+        "label": "Montpelier Wastewater Treatment Facility, City of (pdf)",
+        "issued": "06/15/2006"
+      }
+    ],
+    "VT0100200": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/vt0100200permit-2004.pdf",
+        "label": "Newport, City of (pdf)",
+        "issued": "09/09/2004"
+      }
+    ],
+    "VT0100871": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100871permit-2022.pdf",
+        "label": "Rutland WWTF (pdf)",
+        "issued": "05/18/2022"
+      },
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-09/rutlandpermit-2002.pdf",
+        "label": "Rutland WWTF (pdf)",
+        "issued": "11/07/2002"
+      }
+    ],
+    "VT0100404": [],
+    "VT0100463": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-06/finalvt0100463permit-2021.pdf",
+        "label": "Edward Farrar Utility District Wastewater Treatment Plant (pdf)",
+        "issued": "02/16/2021"
+      }
+    ],
+    "VT0100706": [
+      {
+        "url": "https://www.epa.gov/system/files/documents/2025-07/finalvt0100706permit-2018.pdf",
+        "label": "Wilmington Wastewater Treatment Facility (pdf)",
+        "issued": "09/18/2018"
+      }
+    ]
+  }
+}
